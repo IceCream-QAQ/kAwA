@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="src/AwAUI.Kotlin/AwAUI.Kotlin.csproj" />
+  <Project Path="src/AwAUI.Kotlin.Hosting/AwAUI.Kotlin.Hosting.csproj" />
+  <Project Path="samples/Samples.csproj" />
+  <Project Path="tests/Tests.csproj" />
+</Solution>

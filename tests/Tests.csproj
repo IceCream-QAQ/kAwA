@@ -1,0 +1,9 @@
+<Project Sdk="DotKt.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../samples/Samples.csproj" />
+  </ItemGroup>
+</Project>

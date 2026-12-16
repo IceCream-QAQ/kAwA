@@ -1,0 +1,18 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AwAUIVersion>[0.2.19]</AwAUIVersion>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <Version>0.1.0-dev</Version>
+    <Authors>IceCream</Authors>
+    <RepositoryType>git</RepositoryType>
+    <RepositoryUrl>https://github.com/IceCream-QAQ/kAwA</RepositoryUrl>
+    <PackageProjectUrl>$(RepositoryUrl)</PackageProjectUrl>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageTags>kotlin;dotkt;awaui;ui;dsl</PackageTags>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="$(MSBuildThisFileDirectory)src/README.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,9 @@
+<Project Sdk="DotKt.Sdk">
+  <PropertyGroup>
+    <PackageId>kAwA</PackageId>
+    <Description>Kotlin DSL and state delegates for AwAUI on .NET with DotKt.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="AwAUI.UI" Version="$(AwAUIVersion)" />
+  </ItemGroup>
+</Project>

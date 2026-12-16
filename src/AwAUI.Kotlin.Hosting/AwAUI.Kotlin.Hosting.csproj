@@ -1,0 +1,12 @@
+<Project Sdk="DotKt.Sdk">
+  <PropertyGroup>
+    <PackageId>kAwA.Hosting</PackageId>
+    <Description>Desktop windows and headless software rendering for AwAUI on Kotlin/CLR.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="AwAUI.Desktop.Linux" Version="$(AwAUIVersion)" />
+    <PackageReference Include="AwAUI.Desktop.Windows" Version="$(AwAUIVersion)" />
+    <PackageReference Include="AwAUI.Desktop.macOS" Version="$(AwAUIVersion)" />
+    <PackageReference Include="AwAUI.Headless" Version="$(AwAUIVersion)" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,11 @@
+bin/
+obj/
+artifacts/
+/counter.png
+/todo.png
+.idea/
+.vs/
+*.user
+*.nupkg
+*.snupkg
+.DS_Store
