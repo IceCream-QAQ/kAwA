@@ -6,7 +6,7 @@ dotnet restore --locked-mode
 dotnet build --no-restore
 dotnet run --project tests --no-build
 mkdir -p artifacts
-for demo in counter todo; do
+for demo in counter todo studio catalog; do
     dotnet run --project samples --no-build -- "$demo" "artifacts/$demo.png"
     test -s "artifacts/$demo.png"
 done

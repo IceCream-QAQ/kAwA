@@ -1,6 +1,13 @@
 <Solution>
   <Project Path="src/AwAUI.Kotlin/AwAUI.Kotlin.csproj" />
   <Project Path="src/AwAUI.Kotlin.Hosting/AwAUI.Kotlin.Hosting.csproj" />
+  <Project Path="src/AwAUI.Kotlin.Controls/AwAUI.Kotlin.Controls.csproj" />
+  <Project Path="src/AwAUI.Kotlin.DataGrid/AwAUI.Kotlin.DataGrid.csproj" />
+  <Project Path="src/AwAUI.Kotlin.Themes/AwAUI.Kotlin.Themes.csproj" />
+  <Project Path="src/AwAUI.Kotlin.Localization/AwAUI.Kotlin.Localization.csproj" />
+  <Project Path="src/AwAUI.Kotlin.Icons/AwAUI.Kotlin.Icons.csproj" />
+  <Project Path="src/AwAUI.Kotlin.Style/AwAUI.Kotlin.Style.csproj" />
+  <Project Path="src/AwAUI.Kotlin.Router/AwAUI.Kotlin.Router.csproj" />
   <Project Path="samples/Samples.csproj" />
   <Project Path="tests/Tests.csproj" />
 </Solution>

@@ -3,6 +3,8 @@ obj/
 artifacts/
 /counter.png
 /todo.png
+/studio.png
+/catalog.png
 .idea/
 .vs/
 *.user

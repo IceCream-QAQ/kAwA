@@ -11,6 +11,7 @@ from Xlib.ext import xtest
 
 d = display.Display()
 screen = d.screen().root
+name_atoms = [d.intern_atom(name) for name in ("_NET_WM_NAME", "WM_NAME")]
 
 
 def wait_for(predicate, message):
@@ -26,14 +27,17 @@ def wait_for(predicate, message):
 
 def mapped():
     for w in screen.query_tree().children:
-        if w.get_wm_name() == title and w.get_attributes().map_state == X.IsViewable:
-            return w
+        for atom in name_atoms:
+            prop = w.get_full_property(atom, X.AnyPropertyType)
+            if prop and prop.format == 8 and bytes(prop.value).rstrip(b"\0") == title.encode("utf-8"):
+                if w.get_attributes().map_state == X.IsViewable:
+                    return w
 
 
 # Click + / Reverse order. Inspect only the number / first title, away from hover.
 for sample, title, point, region in [
-    ("counter", "Counter", (272, 260), (125, 100, 130, 92)),
-    ("todo", "My tasks", (520, 48), (140, 162, 230, 44)),
+    ("counter", "计数器", (272, 260), (125, 100, 130, 92)),
+    ("todo", "我的任务", (550, 48), (125, 162, 200, 44)),
 ]:
     process = subprocess.Popen(["dotnet", "samples/bin/Debug/net10.0/Samples.dll", sample, "--window"])
     try:

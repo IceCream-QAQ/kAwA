@@ -80,6 +80,10 @@ private fun counterBinding() {
     check(label.Content == "4")
     root.click("reset")
     check(label.Content == "0" && label === root.element("value"))
+    root.click("minus")
+    check(label.Content == "-1" && label.InlineStyle!!.contains("color:#b43e33;"))
+    root.click("reset")
+    check(label.Content == "0" && label.InlineStyle!!.contains("color:#163f37;"))
     check(counter.builds == 1)
     root.Unmount()
     counter.count = 10
@@ -144,12 +148,39 @@ fun test(name: String, run: () -> Unit) {
 fun main() {
     test("DSL fields, native base type and assembly references") { thinAdapter() }
     test("native Fragment/NodeList/ElementNode and BindClass/BindStyle") { nativeNodes() }
+    test("typed chains, inline styles and keyed DSL children") { chainedNodes() }
+    test("two-way field binding and secure input") { fieldBindings() }
+    test("custom view insertion, scopes and single-root styling") { viewScopes() }
+    test("custom view adoption, local state and handler replacement") { styledAdoption() }
+    test("computed state and interleaved dynamic styles") { dynamicStyles() }
+    test("grid, overlap, editor, focus and button content") { composedLayout() }
+    test("custom control actions, inline SVG and styled text") { wrappedControls() }
     test("equal props, callback-only change, effects, unmount and unsubscribe") { carriersAndEffects() }
     test("Text.Bind, Action, CLR event, same element, unsubscribe") { counterBinding() }
     test("Todo structure, keys, instance, local state, props and callbacks") { todoReorder() }
     test("12-key reverse and middle deletion") { longReorder() }
     test("Todo headless keyboard and pointer input") { softwareTodo() }
+    test("Todo disabled state, property reference and Enter submission") { submitTodo() }
     test("software framebuffer and pointer hit testing") { softwareCounter() }
     test("state type inference and native State delegates") { stateDelegate() }
+    test("nested environment, typed routes, pop result and history") { navigationAndEnvironment() }
+    test("native double tap, hold, pan, drag and drop") { gesturesAndDrop() }
+    test("scroll controller, notification and circle clipping") { scrollingAndShapes() }
+    test("manual clock, linear and spring transforms, interruption and unmount") { animationTimeline() }
+    test("canvas pixels, viewport and native view lifetimes") { drawAndInterop() }
+    test("overlay position, focus trap, dismissal, tooltip and lock release") { studioOverlays() }
+    test("Orbit Studio selection, navigation, animation and scroll") { studioNavigation() }
+    test("application window, renderer, fonts and cleanup") { applicationHost() }
+    test("multiple application windows") { multipleWindows() }
+    test("JSON, XML, PO, locale fallback, arguments and plural rules") { localizationFormats() }
+    test("live gallery controls, theme and language changes") { catalogAppearance() }
+    test("choices, menu, disclosure, tabs, tree and split pane") { catalogChoices() }
+    test("10,000-item virtualized list and grid") { catalogVirtualization() }
+    test("sortable, editable virtualized table and action templates") { catalogTable() }
+    test("Lucide catalog, aliases, currentColor, caching and semantics") { lucideIcons() }
+    test("typed inline CSS, reactive values, states, selectors and media rules") { styleRules() }
+    test("router guards, parameters, history, lazy page and pop result") { routePipeline() }
+    test("independent stateful shell branches") { routeBranches() }
+    test("gallery shell, searchable icons and nested route return") { catalogIconNavigation() }
     test("explicit desktop registration") { registration() }
 }

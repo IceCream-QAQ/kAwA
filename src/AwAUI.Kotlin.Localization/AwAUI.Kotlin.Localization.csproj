@@ -1,0 +1,14 @@
+<Project Sdk="DotKt.Sdk">
+  <PropertyGroup>
+    <PackageId>kAwA.Localization</PackageId>
+    <Description>Reactive translations with JSON, XML and gettext catalogs for kAwA.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../AwAUI.Kotlin/AwAUI.Kotlin.csproj" />
+    <ProjectReference Include="../AwAUI.Kotlin.Hosting/AwAUI.Kotlin.Hosting.csproj" />
+    <PackageReference Include="AwAUI.Localization" Version="$(AwAUIVersion)" />
+    <PackageReference Include="AwAUI.Localization.Json" Version="$(AwAUIVersion)" />
+    <PackageReference Include="AwAUI.Localization.Xml" Version="$(AwAUIVersion)" />
+    <PackageReference Include="AwAUI.Localization.Po" Version="$(AwAUIVersion)" />
+  </ItemGroup>
+</Project>

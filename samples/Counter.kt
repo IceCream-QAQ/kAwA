@@ -1,33 +1,59 @@
 package samples
 
-import AwAUI.UI.Component
-import AwAUI.UI.Node
-import awaui.kotlin.Modifier
-import awaui.kotlin.getValue
-import awaui.kotlin.setValue
-import awaui.kotlin.state
-import awaui.kotlin.ui
+import awaui.kotlin.*
 
-class Counter : Component() {
-    var count by state(0)
-    var builds = 0
-        private set
+private data class StepProps(val symbol: String, val action: () -> Unit)
 
-    override fun Build(): Node {
-        builds++
-        return ui {
-            column(Modifier(classes = "page counter")) {
-                row(Modifier(classes = "header")) {
-                    text("Counter", Modifier(classes = "title"))
-                    spacer()
-                    button("Reset", Modifier(id = "reset", classes = "quiet")) { count = 0 }
-                }
-                text(Modifier(id = "value", classes = "number")) { "$count" }
-                row(Modifier(classes = "controls")) {
-                    button("−", Modifier(id = "minus", classes = "step")) { count-- }
-                    button("+", Modifier(id = "plus", classes = "step primary")) { count++ }
-                }
-            }
+private class StepButton(symbol: String, action: () -> Unit) :
+    KComponent<StepProps>(StepProps(symbol, action)) {
+    override fun body() = ui {
+        Button(action = props.action) {
+            Text(props.symbol).fontSize(30)
         }
     }
 }
+
+class Counter : View() {
+    var count by state(0)
+    private val negative by computed { count < 0 }
+    var builds = 0
+        private set
+
+    override fun body() = ui {
+        builds++
+
+        VStack {
+            HStack {
+                Text("计数器").font(Font.title).bold()
+                Spacer()
+                Button("清零") { count = 0 }
+                    .id("reset")
+                    .buttonStyle(ButtonStyle.quiet)
+            }
+
+            Spacer()
+            Text { "$count" }
+                .id("value")
+                .fontSize(84)
+                .foregroundColor { if (negative) Color.red else ink }
+                .bold()
+                .centered()
+            Spacer()
+
+            Grid(columns = 2, spacing = 12) {
+                StepButton("−") { count-- }
+                    .id("minus")
+                    .accessibilityLabel("减一")
+                    .step()
+                StepButton("+") { count++ }
+                    .id("plus")
+                    .accessibilityLabel("加一")
+                    .step()
+                    .buttonStyle(ButtonStyle.primary)
+            }
+        }
+        .page()
+    }
+}
+
+private fun StepButton.step() = height(62).cornerRadius(16)

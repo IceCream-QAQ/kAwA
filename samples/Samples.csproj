@@ -6,5 +6,12 @@
   <ItemGroup>
     <ProjectReference Include="../src/AwAUI.Kotlin/AwAUI.Kotlin.csproj" />
     <ProjectReference Include="../src/AwAUI.Kotlin.Hosting/AwAUI.Kotlin.Hosting.csproj" />
+    <ProjectReference Include="../src/AwAUI.Kotlin.Controls/AwAUI.Kotlin.Controls.csproj" />
+    <ProjectReference Include="../src/AwAUI.Kotlin.DataGrid/AwAUI.Kotlin.DataGrid.csproj" />
+    <ProjectReference Include="../src/AwAUI.Kotlin.Themes/AwAUI.Kotlin.Themes.csproj" />
+    <ProjectReference Include="../src/AwAUI.Kotlin.Localization/AwAUI.Kotlin.Localization.csproj" />
+    <ProjectReference Include="../src/AwAUI.Kotlin.Icons/AwAUI.Kotlin.Icons.csproj" />
+    <ProjectReference Include="../src/AwAUI.Kotlin.Style/AwAUI.Kotlin.Style.csproj" />
+    <ProjectReference Include="../src/AwAUI.Kotlin.Router/AwAUI.Kotlin.Router.csproj" />
   </ItemGroup>
 </Project>

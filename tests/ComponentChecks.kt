@@ -1,10 +1,7 @@
 package checks
 
 import AwAUI.UI.*
-import System.Action
-import awaui.kotlin.KComponent
-import awaui.kotlin.Modifier
-import awaui.kotlin.ui
+import awaui.kotlin.*
 
 private data class Props(val title: String, val onClick: () -> Unit)
 
@@ -13,22 +10,22 @@ private class Child(initial: Props) : KComponent<Props>(initial) {
     var builds = 0
     var log = ""
 
-    override fun OnMount() { log += "mount " }
-    override fun OnUnmount() { log += "unmount " }
+    override fun onAppear() { log += "mount " }
+    override fun onDisappear() { log += "unmount " }
 
-    override fun Build(): Node {
+    override fun body(): Node {
         builds++
         val title = props.title
-        UseEffect({
+        effect(title) {
             log += "effect($title) "
-            Action { log += "cleanup($title) " }
-        }, title)
+            onDispose { log += "cleanup($title) " }
+        }
         return ui {
-            column(Modifier("child")) {
-                text(title, Modifier("title"))
-                text(Modifier("local")) { "${local.Value}" }
-                button("Call", Modifier("call"), props.onClick)
-            }
+            VStack {
+                Text(title).id("title")
+                Text { "${local.Value}" }.id("local")
+                Button("Call", props.onClick).id("call")
+            }.id("child")
         }
     }
 }
@@ -42,7 +39,7 @@ private class Parent : Component() {
     override fun Build(): Node = ui {
         val n = version.Value
         if (n < 4) {
-            node(Child(Props(if (n < 3) "before" else "after", if (n < 2) first else second)))
+            Child(Props(if (n < 3) "before" else "after", if (n < 2) first else second))
         }
     }
 }
@@ -93,11 +90,11 @@ fun nativeNodes() {
     raw.BindClass = { if (active.Value) "active" else null }
     val fragment = ui {
         node(raw)
-        row(Modifier(key = "row", css = "gap:10px;")) {
-            text("A")
-            spacer()
-            button("B") {}
-        }
+        HStack(spacing = 10) {
+            Text("A")
+            Spacer()
+            Button("B") {}
+        }.key("row")
     } as Fragment
     check(fragment.Children.Count == 2 && fragment.Children[0] === raw)
     val row = fragment.Children[1] as Div

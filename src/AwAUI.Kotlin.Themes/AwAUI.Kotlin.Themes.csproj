@@ -1,0 +1,11 @@
+<Project Sdk="DotKt.Sdk">
+  <PropertyGroup>
+    <PackageId>kAwA.Themes</PackageId>
+    <Description>Per-window Fluent themes and application colors for kAwA.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../AwAUI.Kotlin/AwAUI.Kotlin.csproj" />
+    <ProjectReference Include="../AwAUI.Kotlin.Hosting/AwAUI.Kotlin.Hosting.csproj" />
+    <PackageReference Include="AwAUI.Themes.Fluent" Version="$(AwAUIVersion)" />
+  </ItemGroup>
+</Project>

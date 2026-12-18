@@ -29,22 +29,25 @@ fun registerDesktopBackends() {
     MacOSDesktopBackend.Register()
 }
 
-fun window(root: Node, title: String, size: Size, css: String): Int {
-    registerDesktopBackends()
-    val app = builder(title, size, css)
-    try {
-        return app.UsePlatformDetect().Run(root)
-    } finally {
-        app.Dispose()
+fun window(root: Node, title: String, size: Size, css: String): Int = application {
+    styleSheet(css)
+    window(title) {
+        options { Size = size }
+        content { root }
     }
 }
 
 /** Use AwAUI's own headless window and software framebuffer, without a display server. */
-fun headless(root: Node, size: Size, css: String, run: (UIHost, HeadlessPlatform) -> Unit) {
+fun headless(root: Node, size: Size, css: String, run: (UIHost, HeadlessPlatform) -> Unit) =
+    headless(root, size, css, {}, run)
+
+fun headless(root: Node, size: Size, css: String, configure: (UIHost) -> Unit,
+             run: (UIHost, HeadlessPlatform) -> Unit) {
     val platform = HeadlessPlatform()
     val app = builder("Offscreen", size, css)
     val previous = Reactive.CurrentThreadDispatcher
     try {
+        app.ConfigureHost { host: UIHost -> configure(host) }
         val host = app.UsePlatform(platform).CreateHost(root)
         try {
             platform.RunFrame()

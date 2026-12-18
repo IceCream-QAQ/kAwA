@@ -1,0 +1,9 @@
+<Project Sdk="DotKt.Sdk">
+  <PropertyGroup>
+    <PackageId>kAwA.Style</PackageId>
+    <Description>Typed inline styles and CSS stylesheets for kAwA.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../AwAUI.Kotlin/AwAUI.Kotlin.csproj" />
+  </ItemGroup>
+</Project>

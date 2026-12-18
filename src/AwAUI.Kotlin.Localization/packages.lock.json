@@ -1,0 +1,291 @@
+{
+  "version": 1,
+  "dependencies": {
+    "net10.0": {
+      "AwAUI.Localization": {
+        "type": "Direct",
+        "requested": "[0.2.19, 0.2.19]",
+        "resolved": "0.2.19",
+        "contentHash": "4TMBMjpfdzVHdQjS87lPDSl6DRiyJm9fwl/9eyYpTaWkz4Tip3aUtql9ePfRuRfdoXCTylL+GMUQAz77l4bzTg==",
+        "dependencies": {
+          "AwAUI.UI": "0.2.19"
+        }
+      },
+      "AwAUI.Localization.Json": {
+        "type": "Direct",
+        "requested": "[0.2.19, 0.2.19]",
+        "resolved": "0.2.19",
+        "contentHash": "FUX8/tZ12EIVjp6p2E6rf38pQEuIBWCA3w7Ay0GWpVm69D1ACMXDfKu2irEwAo8rLUR/EMdyqwNVr28SFelMDw==",
+        "dependencies": {
+          "AwAUI.Localization": "0.2.19"
+        }
+      },
+      "AwAUI.Localization.Po": {
+        "type": "Direct",
+        "requested": "[0.2.19, 0.2.19]",
+        "resolved": "0.2.19",
+        "contentHash": "ajWBiA/dNxItYl35Wjx1dyqu932FIRpgZDnJPIBrnZiP91O0iUDI6D7R2XRyyAFJ2cWy9aSZAEoN5fVzk5BViA==",
+        "dependencies": {
+          "AwAUI.Localization": "0.2.19"
+        }
+      },
+      "AwAUI.Localization.Xml": {
+        "type": "Direct",
+        "requested": "[0.2.19, 0.2.19]",
+        "resolved": "0.2.19",
+        "contentHash": "GtHUBzrhSdybi89sabMDeq6cv6z7+16XBpwLp7nWmrUzXOTy+Fr7aSQTfaP5oXaxIYBd2iqpToxnrjAc5rXcgA==",
+        "dependencies": {
+          "AwAUI.Localization": "0.2.19"
+        }
+      },
+      "DotKt.Stdlib": {
+        "type": "Direct",
+        "requested": "[0.9.37, )",
+        "resolved": "0.9.37",
+        "contentHash": "XcwrzPQipHpErYMrWa9K7+DvHzjEGLYFp0vk3WnWYMCndacofg9gbyi/96tufVbDMhJr28856LNcDiekT83BNA=="
+      },
+      "DotKt.Toolchain": {
+        "type": "Direct",
+        "requested": "[0.9.37, )",
+        "resolved": "0.9.37",
+        "contentHash": "oguMrTCGXGA+NQ13/rWABPUi1K/RfLekxNwmZfmmc1DO5PBT3crWZgppDwLmNFwr7qMvb1hN4ZWNwS1l5XdMrw=="
+      },
+      "AwAUI.Css": {
+        "type": "Transitive",
+        "resolved": "0.2.19",
+        "contentHash": "GoUyx2dJbe4KOqgR+o9GKe4VEKza8cwknXjJ09dJWzrIfztYL5nPktNDL9EKDl1xXoKjW3yar3jWTK6A1oY8Wg==",
+        "dependencies": {
+          "AwAUI.Foundation": "0.2.19"
+        }
+      },
+      "AwAUI.Desktop": {
+        "type": "Transitive",
+        "resolved": "0.2.19",
+        "contentHash": "0EO7lV8+Ikw/YKCCmSVp+Ik56sLi+G8xqGhNEfG4aavFieosciE9lW6IGz8mkIdOcaX5g2/+rEKt7ET0tQCOfw==",
+        "dependencies": {
+          "AwAUI.Css": "0.2.19",
+          "AwAUI.Foundation": "0.2.19",
+          "AwAUI.Platform": "0.2.19",
+          "AwAUI.Render": "0.2.19",
+          "AwAUI.Text": "0.2.19",
+          "AwAUI.UI": "0.2.19"
+        }
+      },
+      "AwAUI.Desktop.Linux": {
+        "type": "Transitive",
+        "resolved": "0.2.19",
+        "contentHash": "EI+1c1mIRZkaaD6D2lmxPFh7pOG6rRfKgyx2Cxeu3zIUN/RlLXdKBx47rUkdcWHFpedllQnGjt2KLByL18YC9w==",
+        "dependencies": {
+          "AwAUI.Desktop": "0.2.19",
+          "AwAUI.Rhi.Gles": "0.2.19",
+          "AwAUI.Wayland": "0.2.19",
+          "AwAUI.X11": "0.2.19"
+        }
+      },
+      "AwAUI.Desktop.macOS": {
+        "type": "Transitive",
+        "resolved": "0.2.19",
+        "contentHash": "+nw186i8HyUx1Dm+aYXuDUmyhttYFduGf44xzOLHji3+yM6YUPz0h4Z5V+EXEf3sHSTqZ+hevYLTPtlEDsXCCQ==",
+        "dependencies": {
+          "AwAUI.Desktop": "0.2.19",
+          "AwAUI.MacOS": "0.2.19",
+          "AwAUI.Rhi.Metal": "0.2.19"
+        }
+      },
+      "AwAUI.Desktop.Windows": {
+        "type": "Transitive",
+        "resolved": "0.2.19",
+        "contentHash": "tLxsJzm9YKyDIWggLPEIoCo0IXu/R3/IAkjNTdYqQai895Ew+jlWSvF4XND3ju6AN4Oo1DBqrt8SMPxJq0aPmA==",
+        "dependencies": {
+          "AwAUI.Desktop": "0.2.19",
+          "AwAUI.Rhi.D3D11": "0.2.19",
+          "AwAUI.Win32": "0.2.19"
+        }
+      },
+      "AwAUI.Diagnostics": {
+        "type": "Transitive",
+        "resolved": "0.2.19",
+        "contentHash": "8LL+uNEemmi5MVmLe1nj0XyDKSPCRUBimjr+ULl/dFOoDOvVAhEM7t6jOSxoVyjZe4B02jpVQLmi67EXQxhOig==",
+        "dependencies": {
+          "AwAUI.Foundation": "0.2.19"
+        }
+      },
+      "AwAUI.Foundation": {
+        "type": "Transitive",
+        "resolved": "0.2.19",
+        "contentHash": "LhXZZZca50wiALChoOfGtT3slEwRzj4CTIJkf774s0mOCN+E3r8uutvOMUyQ9PgmPBeu7OaatbXLqY7MFd7JUw=="
+      },
+      "AwAUI.Graphics": {
+        "type": "Transitive",
+        "resolved": "0.2.19",
+        "contentHash": "IGMc8u0WpR8H4tHg359KPRUpUL/LPgP9clM803HbSWHZGC2uJ9qOKIkblm/ZwU+luRFUa5N01pf70/KJBzcdyw==",
+        "dependencies": {
+          "AwAUI.Foundation": "0.2.19"
+        }
+      },
+      "AwAUI.Headless": {
+        "type": "Transitive",
+        "resolved": "0.2.19",
+        "contentHash": "6xURJkAktnWug0loOnhEcm03ca6s3um3ZOrewYYPyx90UeIzlU6W9MIMH6YBfuNeQ/Qcuts7AO5QBZGhNrmprQ==",
+        "dependencies": {
+          "AwAUI.Platform": "0.2.19"
+        }
+      },
+      "AwAUI.Imaging": {
+        "type": "Transitive",
+        "resolved": "0.2.19",
+        "contentHash": "yRVEr5yoBpssEnhnz7/6Ylf4zJ8ojItBr59brcMFTKdnNYeAE9BMsknGZ4h3TlgWb3ql9rFhEenvjDxYsJD8iw==",
+        "dependencies": {
+          "AwAUI.Graphics": "0.2.19"
+        }
+      },
+      "AwAUI.Layout": {
+        "type": "Transitive",
+        "resolved": "0.2.19",
+        "contentHash": "r/2DtooG2ncUhmQXZ8Cf+8QGoT6GY5nakfRRVJA9fK54d3A3EF8BoV0qMKLpiWz80hPI0b4BQHQcisrhQnut5w==",
+        "dependencies": {
+          "AwAUI.Foundation": "0.2.19"
+        }
+      },
+      "AwAUI.MacOS": {
+        "type": "Transitive",
+        "resolved": "0.2.19",
+        "contentHash": "ZdvS9p3bPbPijG3ubpVqkHUxvhEA8+4KJJuEIQmEsJ5cYiQt7qwPDLQCUv87FoQYKLiBAEyBogGxRftqvpOiWA==",
+        "dependencies": {
+          "AwAUI.Platform": "0.2.19"
+        }
+      },
+      "AwAUI.Platform": {
+        "type": "Transitive",
+        "resolved": "0.2.19",
+        "contentHash": "Ntm/vmfGpTJCeHODw2XmbgazhcxSTkhOK5JXlqCA0oJ283agicP3gZNEoh1IBgIPq4sbsfgzP9H/0iGwXQptIg==",
+        "dependencies": {
+          "AwAUI.Graphics": "0.2.19"
+        }
+      },
+      "AwAUI.Render": {
+        "type": "Transitive",
+        "resolved": "0.2.19",
+        "contentHash": "wT2loFGR/C3CF89m/hnEmOY4mw6Iyd5KL2pDSGOwK8V2pxOS0OphEiXcQKeElY56svuMwqUbbBSXUZv34O3Fcw==",
+        "dependencies": {
+          "AwAUI.Graphics": "0.2.19",
+          "AwAUI.Scene": "0.2.19"
+        }
+      },
+      "AwAUI.Rhi.D3D11": {
+        "type": "Transitive",
+        "resolved": "0.2.19",
+        "contentHash": "iQ4vLuN7K+GIbLXgu6P0dNwFWww8Z/3lWMY++JoTJV9DyLJPCULfmKmqeIot1bJGMsCCqT17A2DShUE/PprH6A==",
+        "dependencies": {
+          "AwAUI.Render": "0.2.19"
+        }
+      },
+      "AwAUI.Rhi.Gles": {
+        "type": "Transitive",
+        "resolved": "0.2.19",
+        "contentHash": "O54CzD2XZMpWoI+NZ0IRoFUOwls1Vem6aCyBE89/luZMDFuq1NoMMgdM4afhHOcPkGus07GCGNxUto4+VS6pqw==",
+        "dependencies": {
+          "AwAUI.Render": "0.2.19"
+        }
+      },
+      "AwAUI.Rhi.Metal": {
+        "type": "Transitive",
+        "resolved": "0.2.19",
+        "contentHash": "zl2zvzPuvLFLq1AirhX5gOM5/Dy1+QP1ePhdHrEavSBosKPWIv4FTrVA2Ekii3CLStCXHL5HLKOV/xt1p78HXA==",
+        "dependencies": {
+          "AwAUI.Render": "0.2.19"
+        }
+      },
+      "AwAUI.Scene": {
+        "type": "Transitive",
+        "resolved": "0.2.19",
+        "contentHash": "C/bnK0DysEl8C1nX5y3b8B5ISNndUcwu8u8T8BT2t3a6mE9rzfP0pyDnuV08RyeUZlp9o5EaflADR7zWUx7Acw==",
+        "dependencies": {
+          "AwAUI.Foundation": "0.2.19",
+          "AwAUI.Graphics": "0.2.19"
+        }
+      },
+      "AwAUI.Svg": {
+        "type": "Transitive",
+        "resolved": "0.2.19",
+        "contentHash": "hVlYZckYf+OOyhzYlDFp1shEpDXlXScy5Cz6DofRbmj9PMXVrrfuF2tFmzD9rTrpLzA2cYTjHcKxrs60nVPG5w==",
+        "dependencies": {
+          "AwAUI.Foundation": "0.2.19",
+          "AwAUI.Graphics": "0.2.19"
+        }
+      },
+      "AwAUI.Text": {
+        "type": "Transitive",
+        "resolved": "0.2.19",
+        "contentHash": "lj0dgNCXQW6Fhdgsk7sq+HkIHVV/LUSdrqlXLk9KWsqPmzHUc60uOE47hDQE0kTmkVJ65l9+aEvZ79N5/MkDUw==",
+        "dependencies": {
+          "AwAUI.Graphics": "0.2.19",
+          "AwAUI.Unicode": "0.2.19"
+        }
+      },
+      "AwAUI.UI": {
+        "type": "Transitive",
+        "resolved": "0.2.19",
+        "contentHash": "3oSM1shjyyQd4phSUePo+AMbtLxIrNXS2hhwRX107wdoh5UnBqeKIYOLYdAjmdcLmQsJgQUxlA+PMcJu9/iUjQ==",
+        "dependencies": {
+          "AwAUI.Css": "0.2.19",
+          "AwAUI.Diagnostics": "0.2.19",
+          "AwAUI.Foundation": "0.2.19",
+          "AwAUI.Graphics": "0.2.19",
+          "AwAUI.Imaging": "0.2.19",
+          "AwAUI.Layout": "0.2.19",
+          "AwAUI.Platform": "0.2.19",
+          "AwAUI.Scene": "0.2.19",
+          "AwAUI.Svg": "0.2.19",
+          "AwAUI.Text": "0.2.19"
+        }
+      },
+      "AwAUI.Unicode": {
+        "type": "Transitive",
+        "resolved": "0.2.19",
+        "contentHash": "wErbPtv/+1a0w6P/pEWaNDDWzbP/5KX7NwqMM5iVnI4VET9GgwiZ857GNgLBzzQQv0s/Mr5rAkGYCQ7dWJ0X8Q=="
+      },
+      "AwAUI.Wayland": {
+        "type": "Transitive",
+        "resolved": "0.2.19",
+        "contentHash": "Fe9+g9Wypgb1G9Cu4X8jKZ9ahEGadcvvXmWpI07+H9KWN6TTDM9Jg/snWoj2kSSi8ONaaaDRlCdzYxzsuKOM9Q==",
+        "dependencies": {
+          "AwAUI.Platform": "0.2.19"
+        }
+      },
+      "AwAUI.Win32": {
+        "type": "Transitive",
+        "resolved": "0.2.19",
+        "contentHash": "nKOpnuafzlaXcK6E52VK1wKdQD1wrn8RIIU+SqP1LZzmIlBKTGGecJ86UPv+4t6VQZ8TN0BiUKVXjvI0wcKuqQ==",
+        "dependencies": {
+          "AwAUI.Platform": "0.2.19"
+        }
+      },
+      "AwAUI.X11": {
+        "type": "Transitive",
+        "resolved": "0.2.19",
+        "contentHash": "vy+/J7qSp5pZvj4TZjAutSadee/ax6iHRXVZAidtZXxSLD2zYXUAL+mjtHTHQ3mRG+xZD98tF3tuxfuAiG6GPw==",
+        "dependencies": {
+          "AwAUI.Platform": "0.2.19"
+        }
+      },
+      "kAwA": {
+        "type": "Project",
+        "dependencies": {
+          "AwAUI.UI": "[0.2.19, 0.2.19]",
+          "DotKt.Stdlib": "[0.9.37, )"
+        }
+      },
+      "kAwA.Hosting": {
+        "type": "Project",
+        "dependencies": {
+          "AwAUI.Desktop.Linux": "[0.2.19, 0.2.19]",
+          "AwAUI.Desktop.Windows": "[0.2.19, 0.2.19]",
+          "AwAUI.Desktop.macOS": "[0.2.19, 0.2.19]",
+          "AwAUI.Headless": "[0.2.19, 0.2.19]",
+          "DotKt.Stdlib": "[0.9.37, )"
+        }
+      }
+    }
+  }
+}

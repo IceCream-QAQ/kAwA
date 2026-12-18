@@ -1,0 +1,11 @@
+<Project Sdk="DotKt.Sdk">
+  <PropertyGroup>
+    <PackageId>kAwA.Icons</PackageId>
+    <Description>Lucide icons with lazy native SVG rendering for kAwA.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../AwAUI.Kotlin/AwAUI.Kotlin.csproj" />
+    <PackageReference Include="AwAUI.Icons.Lucide" Version="$(AwAUIVersion)" />
+    <None Include="LICENSE-Lucide" Pack="true" PackagePath="/" />
+  </ItemGroup>
+</Project>

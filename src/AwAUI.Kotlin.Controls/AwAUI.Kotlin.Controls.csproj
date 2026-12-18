@@ -1,0 +1,10 @@
+<Project Sdk="DotKt.Sdk">
+  <PropertyGroup>
+    <PackageId>kAwA.Controls</PackageId>
+    <Description>Standard AwAUI controls and virtualized lists for the kAwA DSL.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../AwAUI.Kotlin/AwAUI.Kotlin.csproj" />
+    <PackageReference Include="AwAUI.Controls" Version="$(AwAUIVersion)" />
+  </ItemGroup>
+</Project>

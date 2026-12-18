@@ -1,35 +1,41 @@
 package samples
 
-import AwAUI.UI.Component
-import AwAUI.UI.Computed
-import AwAUI.UI.Node
-import awaui.kotlin.KComponent
-import awaui.kotlin.Modifier
-import awaui.kotlin.getValue
-import awaui.kotlin.setValue
-import awaui.kotlin.state
-import awaui.kotlin.ui
+import awaui.kotlin.*
 
 data class Task(val id: Int, val title: String, val done: Boolean = false)
 
 data class TaskProps(val task: Task, val toggle: () -> Unit, val remove: () -> Unit)
 
-class TaskRow(initial: TaskProps) : KComponent<TaskProps>(initial) {
+class TaskRow(task: Task, onToggle: () -> Unit, onDelete: () -> Unit) :
+    KComponent<TaskProps>(TaskProps(task, onToggle, onDelete)) {
     // Confirmation belongs to the mounted row and follows the task when sorted.
     private var confirming by state(false)
 
-    override fun Build(): Node = ui {
+    override fun body() = ui {
         val task = props.task
         val id = task.id
-        row(Modifier(id = "task-$id", classes = "task")) {
-            val style = if (task.done) "status finished" else "status"
-            button(if (task.done) "Undo" else "Done", Modifier("toggle-$id", classes = style), props.toggle)
-            text(task.title, Modifier("title-$id", classes = if (task.done) "taskName done" else "taskName"))
+        HStack(spacing = 10) {
+            Button(if (task.done) "撤销" else "完成", props.toggle)
+                .id("toggle-$id")
+                .width(72)
+                .buttonStyle(if (task.done) ButtonStyle.finished else ButtonStyle.standard)
+
+            Text(task.title)
+                .id("title-$id")
+                .expanded()
+                .classes(if (task.done) "taskName done" else "taskName")
+
             if (confirming) {
-                button("Keep", Modifier("keep-$id", classes = "quiet")) { confirming = false }
-                button("Delete", Modifier("delete-$id", classes = "danger"), props.remove)
+                Button("取消") { confirming = false }
+                    .id("keep-$id")
+                    .buttonStyle(ButtonStyle.quiet)
+                Button("确认删除", props.remove)
+                    .id("delete-$id")
+                    .buttonStyle(ButtonStyle.danger)
             } else {
-                button("Remove", Modifier("remove-$id", classes = "quiet")) { confirming = true }
+                Button("删除") { confirming = true }
+                    .id("remove-$id")
+                    .buttonStyle(ButtonStyle.quiet)
             }
         }
     }
@@ -37,29 +43,44 @@ class TaskRow(initial: TaskProps) : KComponent<TaskProps>(initial) {
 
 class Composer(initial: (String) -> Unit) : KComponent<(String) -> Unit>(initial) {
     private var draft by state("")
+    private val field = ref()
 
-    override fun Build(): Node = ui {
-        row(Modifier(classes = "composer")) {
-            input(draft, "What needs doing?", Modifier(id = "draft")) { draft = it }
-            button("Add task", Modifier(id = "add", classes = "primary")) {
-                val title = draft.trim()
-                if (title.isNotEmpty()) {
-                    props(title)
-                    draft = ""
-                }
-            }
+    private fun submit() {
+        val title = draft.trim()
+        if (title.isNotEmpty()) {
+            props(title)
+            draft = ""
+            field.Current?.Focus()
+        }
+    }
+
+    override fun body() = ui {
+        HStack(spacing = 10) {
+            TextField("接下来要做什么？", ::draft)
+                .id("draft")
+                .ref(field)
+                .accessibilityLabel("新任务")
+                .expanded()
+                .onSubmit { submit() }
+
+            Button("添加任务") { submit() }
+                .id("add")
+                .height(42)
+                .padding(horizontal = 22)
+                .buttonStyle(ButtonStyle.primary)
+                .disabled { draft.isBlank() }
         }
     }
 }
 
-class Todo : Component() {
+class Todo : View() {
     private var nextId = 4
     private var tasks by state(listOf(
-        Task(1, "Pick up fresh coffee"),
-        Task(2, "Water the herbs", true),
-        Task(3, "Plan a weekend walk")
+        Task(1, "买一袋新鲜咖啡豆"),
+        Task(2, "给阳台的花浇水", true),
+        Task(3, "规划周末徒步路线")
     ))
-    private val completed = Computed<Int>({ tasks.count { it.done } })
+    private val completed by computed { tasks.count { it.done } }
 
     private fun add(title: String) {
         tasks = tasks + Task(nextId++, title)
@@ -73,30 +94,45 @@ class Todo : Component() {
         tasks = tasks.filterNot { it.id == id }
     }
 
-    override fun Build(): Node = ui {
-        column(Modifier(classes = "page todo")) {
-            row(Modifier(classes = "header")) {
-                text("My tasks", Modifier(classes = "title"))
-                text(Modifier("summary", classes = "summary")) {
-                    "${completed.Value} of ${tasks.size} done"
-                }
-                spacer()
-                button("Reverse order", Modifier("reverse", classes = "quiet")) {
-                    tasks = tasks.reversed()
-                }
+    override fun body() = ui {
+        VStack(spacing = 22) {
+            HStack(spacing = 12) {
+                Text("我的任务").font(Font.title).bold()
+                Text { "已完成 $completed / ${tasks.size}" }
+                    .id("summary")
+                    .font(Font.caption)
+                    .foregroundColor { if (completed > 0 && completed == tasks.size) Color.green else Color.secondary }
+                Spacer()
+                Button("反转顺序") { tasks = tasks.reversed() }
+                    .id("reverse")
+                    .buttonStyle(ButtonStyle.quiet)
             }
-            node(Composer { add(it) })
-            column(Modifier("tasks", classes = "list")) {
+
+            Composer { add(it) }
+                .id("composer")
+                .fillWidth()
+
+            ScrollView(spacing = 10) {
                 if (tasks.isEmpty()) {
-                    text("All clear. Add a task above.", Modifier("empty", classes = "empty"))
+                    Text("暂无任务，在上方添加一条吧。")
+                        .id("empty")
+                        .padding(40)
+                        .foregroundColor(Color.secondary)
+                        .centered()
                 }
-                keyed(tasks, { it.id }) { task ->
-                    TaskRow(TaskProps(task,
-                        toggle = { setDone(task.id, !task.done) },
-                        remove = { remove(task.id) }
-                    ))
+                ForEach(tasks, key = Task::id) { task ->
+                    TaskRow(
+                        task,
+                        onToggle = { setDone(task.id, !task.done) },
+                        onDelete = { remove(task.id) }
+                    )
+                    .id("task-${task.id}")
+                    .card()
                 }
             }
+            .id("tasks")
+            .expanded()
         }
+        .page()
     }
 }

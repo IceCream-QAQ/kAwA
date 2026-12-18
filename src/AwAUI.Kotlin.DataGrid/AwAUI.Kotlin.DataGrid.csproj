@@ -1,0 +1,10 @@
+<Project Sdk="DotKt.Sdk">
+  <PropertyGroup>
+    <PackageId>kAwA.DataGrid</PackageId>
+    <Description>Typed sortable, editable and virtualized AwAUI tables for Kotlin.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../AwAUI.Kotlin.Controls/AwAUI.Kotlin.Controls.csproj" />
+    <PackageReference Include="AwAUI.Controls.DataGrid" Version="$(AwAUIVersion)" />
+  </ItemGroup>
+</Project>
