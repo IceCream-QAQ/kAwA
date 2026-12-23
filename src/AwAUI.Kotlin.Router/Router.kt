@@ -17,7 +17,8 @@ import awaui.kotlin.ui
 fun UiScope.RouterView(router: Router, configure: NativeView.() -> Unit = {}): NativeView {
     val host = NativeView()
     host.Router = router
-    host.Style = StyleValue("display:grid;grid-template-columns:1fr;grid-template-rows:1fr;width:100%;height:100%;")
+    // Keep the viewport bounded even when a page contains a virtualized collection.
+    host.Style = StyleValue("display:grid;grid-template-columns:1fr;grid-template-rows:minmax(0px,1fr);width:100%;height:100%;")
     host.configure()
     return node(host)
 }

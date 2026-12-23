@@ -229,6 +229,7 @@ val catalogCss = styleSheet {
         }
     }
     rule(".panel") {
+        minHeight = 0.px
         border(1.px, edge)
         borderRadius = 12.px
         background = card
@@ -292,7 +293,7 @@ val catalogCss = styleSheet {
         height = 38.px
         selector(":focus-within") { borderColor = colorVar("--ring") }
     }
-    rule("#icon-search") {
+    rule("#icon-search, .bareInput") {
         background = Color("transparent")
         set("border", "none")
         set("outline", "none")
@@ -300,6 +301,49 @@ val catalogCss = styleSheet {
         fontSize = 14.px
         minWidth = 0.px
     }
+    rule(".writing, .reader") {
+        background = colorVar("--code")
+        border(1.px, edge)
+        borderRadius = 8.px
+        padding = 14.px
+        minHeight = 0.px
+        color = foreground
+        fontSize = 15.px
+        lineHeight = 26.px
+    }
+    rule(".writing:focus") { borderColor = colorVar("--ring") }
+    rule(".reading") {
+        fontSize = 16.px
+        lineHeight = 28.px
+        set("white-space", "pre-wrap")
+        cursor = Cursor.text
+    }
+    rule(".metricValue") {
+        maxWidth = 136.px
+        overflow = Overflow.hidden
+        set("white-space", "nowrap")
+        set("text-overflow", "ellipsis")
+        fontWeight = 600
+    }
+    rule(".selectionPopup") {
+        color = colorVar("--primary-foreground")
+        background = colorVar("--primary")
+        padding(horizontal = 12.px, vertical = 8.px)
+        borderRadius = 7.px
+        fontSize = 13.px
+        maxWidth = 280.px
+    }
+    rule(".postcard") { color = foreground; fontFamily = variable("--aw-font-family") }
+    rule(".trafficLight") { background = colorVar("--ring") }
+    rule(".systemBar") { background = colorVar("--muted") }
+    rule(".customBar") { background = card }
+    rule(".miniWindow") {
+        borderRadius = 10.px
+        overflow = Overflow.hidden
+        border(1.px, edge)
+        shadow = "0 3px 8px #0000000f"
+    }
+    rule(".solid:disabled") { opacity = .5; cursor = Cursor.default }
     rule(".iconTile") {
         width = 100.percent
         height = 88.px

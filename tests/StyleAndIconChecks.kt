@@ -107,6 +107,9 @@ fun catalogIconNavigation() {
         check(nav.FullPath == "/icons" && root.element("nav-icons").HasClass("active"))
         check(root.element("page-title").TextContent == "图标")
         val input = root.element("icon-search") as InputElement
+        platform.RunFrame()
+        val visible = root.element("icon-grid").collect { it.Id?.startsWith("glyph-") == true }.size
+        check(visible in 5..100) { "Unbounded icon grid: $visible mounted icons" }
         check(input.Focus())
         window.SendText("search")
         platform.RunFrame()

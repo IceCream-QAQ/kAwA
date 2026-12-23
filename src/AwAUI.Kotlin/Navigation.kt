@@ -29,8 +29,8 @@ fun UiScope.NavigationStack(initial: String, content: Routes.() -> Unit): Naviga
     Routes(table).content()
     require(table.Contains(initial)) { "Unknown initial route: $initial" }
     val host = NavigationHost()
-    // The active page wrapper needs a definite height for nested scrolling and flex layouts.
-    host.Style = StyleValue("display:grid;grid-template-columns:1fr;grid-template-rows:1fr;width:100%;height:100%")
+    // A bare 1fr can grow to the intrinsic height of the entire scrollable page.
+    host.Style = StyleValue("display:grid;grid-template-columns:1fr;grid-template-rows:minmax(0px,1fr);width:100%;height:100%")
     host.Routes = table
     host.InitialRoute = initial
     return node(host)

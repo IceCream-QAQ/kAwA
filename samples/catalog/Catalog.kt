@@ -2,6 +2,7 @@ package samples.catalog
 
 import AwAUI.Router.Router
 import AwAUI.Svg.SvgDocument
+import System.Type
 import awaui.kotlin.*
 import awaui.kotlin.icons.*
 import awaui.kotlin.localization.*
@@ -46,14 +47,18 @@ private data class Destination(
 
 private val destinations = listOf(
     Destination("sliders", "basics", Icons.SlidersHorizontal) { LandscapePage(it) },
+    Destination("text", "basics", Icons.TextCursorInput) { TextPage(it) },
     Destination("choices", "basics", Icons.SquareCheck) { ChoicesPage(it) },
     Destination("layout", "basics", Icons.PanelsTopLeft) { NavigationPage(it) },
     Destination("icons", "basics", Icons.Shapes) { IconGallery(it) },
     Destination("list", "data", Icons.List) { LazyPage(it, false) },
     Destination("grid", "data", Icons.Grid2X2) { LazyPage(it, true) },
     Destination("table", "data", Icons.Table2) { TablePage(it) },
+    Destination("window", "settings", Icons.AppWindow) { WindowPage(it) },
     Destination("theme", "settings", Icons.Languages) { PreferencesPage(it) }
 )
+
+private val engineVersion = (AwAUI.UI.Component::class as Type).Assembly.GetName().Version!!.ToString(3)
 
 private val modes = listOf(Theme.system to Icons.Monitor, Theme.light to Icons.Sun, Theme.dark to Icons.Moon)
 
@@ -112,7 +117,7 @@ private class Gallery(initial: CatalogState) : KComponent<CatalogState>(initial)
             Spacer()
             HStack(spacing = 9) {
                 Circle().size(6).classes("version-dot")
-                Text("AwAUI  0.2.19").classes("tiny")
+                Text("AwAUI  $engineVersion").classes("tiny").id("engine-version")
             }.padding(horizontal = 12).height(34)
         }.classes("side")
     }

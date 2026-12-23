@@ -4,7 +4,11 @@ import AwAUI.Desktop.AwAppBuilder
 import AwAUI.Graphics.RenderBackend
 import AwAUI.Platform.PlatformBackend
 import AwAUI.Platform.SingleInstanceActivation
+import AwAUI.Platform.WindowBackdrop
+import AwAUI.Platform.WindowCornerPreference
+import AwAUI.Platform.WindowDecorations
 import AwAUI.Platform.WindowOptions
+import AwAUI.Platform.WindowTheme
 import AwAUI.Size
 import AwAUI.Text.FontCollection
 import AwAUI.UI.Application
@@ -32,6 +36,26 @@ class WindowScope internal constructor(title: String) {
         get() = options.Resizable
         set(value) { options.Resizable = value }
 
+    var topmost: Boolean
+        get() = options.Topmost
+        set(value) { options.Topmost = value }
+
+    var decorations: WindowDecorations
+        get() = options.Decorations
+        set(value) { options.Decorations = value }
+
+    var backdrop: WindowBackdrop
+        get() = options.Backdrop
+        set(value) { options.Backdrop = value }
+
+    var windowTheme: WindowTheme
+        get() = options.Theme
+        set(value) { options.Theme = value }
+
+    var cornerPreference: WindowCornerPreference
+        get() = options.CornerPreference
+        set(value) { options.CornerPreference = value }
+
     fun size(width: Int, height: Int) {
         require(width > 0 && height > 0)
         options.Size = Size(width.toFloat(), height.toFloat())
@@ -56,7 +80,19 @@ class WindowScope internal constructor(title: String) {
         factory = root
     }
 
-    internal fun root(): Node = checkNotNull(factory) { "Missing content for ${options.Title}" }.invoke()
+    internal fun create(wrappers: List<(Node) -> Node> = emptyList()): Window {
+        val content = checkNotNull(factory) { "Missing content for ${options.Title}" }
+        val window = Window(options)
+        window.Content = wrappers.fold(content()) { root, provider -> provider(root) }
+        return window
+    }
+}
+
+/** Create a separately configured, owned window on the current desktop UI thread. */
+fun Window.openWindow(title: String, configure: WindowScope.() -> Unit): Window {
+    val child = WindowScope(title).apply(configure).create()
+    child.Show(this)
+    return child
 }
 
 @AppDsl
@@ -99,7 +135,6 @@ class ApplicationScope internal constructor(private val builder: AwAppBuilder) {
         if (id != null) builder.UseAppId(id).UseSingleInstance(id, { single?.invoke(it) }, true)
         if (platform == null) {
             registerDesktopBackends()
-            builder.UsePlatformDetect()
         } else {
             builder.UsePlatform(platform)
         }
@@ -110,8 +145,7 @@ class ApplicationScope internal constructor(private val builder: AwAppBuilder) {
             renderer == Renderer.GPU -> builder.UseGpuRenderer()
             else -> builder.UseSoftwareRenderer()
         }
-        // Run(Node) copies only part of WindowOptions in AwAUI 0.2.19. Construct
-        // every window with its own options so min/max sizes reach the platform.
+        // Each declared window has its own configuration, content and lifetime.
         return builder.UseShutdownMode(ShutdownMode.OnLastWindowClose)
             .RunApplication(WindowApplication(windows, wrappers))
     }
@@ -122,8 +156,7 @@ private class WindowApplication(private val windows: List<WindowScope>,
     override fun OnFrameworkInitializationCompleted() {
         val lifetime = Lifetime as DesktopApplicationLifetime
         for ((index, definition) in windows.withIndex()) {
-            val window = Window(definition.options)
-            window.Content = wrappers.fold(definition.root()) { root, provider -> provider(root) }
+            val window = definition.create(wrappers)
             if (index == 0) lifetime.MainWindow = window else window.Show()
         }
         super.OnFrameworkInitializationCompleted()
@@ -135,7 +168,6 @@ fun application(platform: PlatformBackend? = null, configure: ApplicationScope.(
     val previous = Reactive.CurrentThreadDispatcher
     val builder = AwAppBuilder.Create()
     try {
-        builder.UseDefaultTextEngine()
         val app = ApplicationScope(builder)
         app.configure()
         return app.run(platform)

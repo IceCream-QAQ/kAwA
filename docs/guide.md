@@ -49,11 +49,11 @@ class Counter : View() {
 
 ![kAwA 控件图鉴](catalog.png)
 
-八个分类共用 [Nova 风格的中性灰配色](../samples/catalog/Styles.kt)。图鉴把 [shadcn/ui 的 Neutral 主题](https://ui.shadcn.com/docs/theming) 映射到 AwAUI 控件的颜色变量，并参考 [Nova 的紧凑间距](https://ui.shadcn.com/docs/changelog/2025-12-shadcn-create)。右上角可切换主题和中英文，高对比度模式保留醒目的焦点和选中颜色。
+十个页面共用 [Nova 风格的中性灰配色](../samples/catalog/Styles.kt)。图鉴把 [shadcn/ui 的 Neutral 主题](https://ui.shadcn.com/docs/theming) 映射到 AwAUI 控件的颜色变量，并参考 [Nova 的紧凑间距](https://ui.shadcn.com/docs/changelog/2025-12-shadcn-create)。右上角可切换主题和中英文，高对比度模式保留醒目的焦点和选中颜色。
 
 山景默认使用「雾灰」，下拉框可切换青山、蔚蓝和晚霞。在「选择与操作」试试长按、菜单和折叠面板。在「导航与布局」中切换分栏、树节点和标签。三个数据页面都用一万条记录。虚拟网格可切换灰阶与彩色色卡，表格支持排序和编辑。
 
-[图标页](../samples/catalog/IconGallery.kt) 支持搜索、尺寸预览、反色和返回。可用 `--route=/icons` 打开图标库，或用 `--route=/icons/search` 直达某个图标。其他页面是 `/sliders`、`/choices`、`/layout`、`/list`、`/grid`、`/table` 和 `/theme`。
+[图标页](../samples/catalog/IconGallery.kt) 支持搜索、尺寸预览、反色和返回。可用 `--route=/icons` 打开图标库，或用 `--route=/icons/search` 直达某个图标。[文本编辑](../samples/catalog/TextPage.kt) 的路径为 `/text`，[窗口与标题栏](../samples/catalog/WindowPage.kt) 为 `/window`。其他页面是 `/sliders`、`/choices`、`/layout`、`/list`、`/grid`、`/table` 和 `/theme`。
 
 ![图鉴中的 Lucide 图标](icons.png)
 
@@ -65,7 +65,7 @@ class Counter : View() {
 
 ## 快速开始
 
-需要 Java 21+、.NET 10 SDK 和系统字体。仓库的 [global.json](../global.json) 选择 SDK 10.0.405，允许同一功能带的更新补丁。项目使用 DotKt.Sdk 0.9.37、AwAUI 0.2.19，目标为 `net10.0`。构建时用 Java 运行 Kotlin 前端，生成的应用运行时使用 .NET。
+需要 Java 21+、.NET 10 SDK 和系统字体。仓库的 [global.json](../global.json) 选择 SDK 10.0.405，允许同一功能带的更新补丁。项目使用 DotKt.Sdk 0.9.37、AwAUI 0.3.8，目标为 `net10.0`。构建时用 Java 运行 Kotlin 前端，生成的应用运行时使用 .NET。
 
 ```bash
 git clone https://github.com/IceCream-QAQ/kAwA.git
@@ -73,7 +73,7 @@ cd kAwA
 ./scripts/verify.sh
 ```
 
-脚本会按锁文件还原依赖，构建 [解决方案](../kAwA.slnx)，运行自动化检查，并将四个示例的首帧写到 `artifacts/` 下的 `counter.png`、`todo.png`、`studio.png` 和 `catalog.png`。默认使用 AwAUI Headless 和软件渲染，无需桌面或 Xvfb。中文界面优先使用苹方、冬青黑体、微软雅黑或 Noto Sans CJK SC。Debian 和 Ubuntu 上推荐安装 `fonts-noto-cjk` 和 `fonts-dejavu-core`。
+脚本会按锁文件还原依赖，构建 [解决方案](../kAwA.slnx)，运行自动化检查，并将四个示例的首帧写到 `artifacts/` 下的 `counter.png`、`todo.png`、`studio.png` 和 `catalog.png`。脚本还会直接打开图鉴的文本、窗口和图标页面，分别保存 `catalog-text.png`、`catalog-window.png` 和 `catalog-icons.png`。默认使用 AwAUI Headless 和软件渲染，无需桌面或 Xvfb。中文界面优先使用苹方、冬青黑体、微软雅黑或 Noto Sans CJK SC。Debian 和 Ubuntu 上推荐安装 `fonts-noto-cjk` 和 `fonts-dejavu-core`。
 
 也可以在仓库根目录逐步执行。测试是一个使用 Kotlin `check` 的可执行程序，断言失败时返回非零退出码。
 
@@ -100,12 +100,14 @@ dotnet run --project samples --no-build -- studio --window
 dotnet run --project samples --no-build -- studio --window --gpu
 dotnet run --project samples --no-build -- catalog --window --gpu
 dotnet run --project samples --no-build -- catalog --window --gpu --route=/icons
+dotnet run --project samples --no-build -- catalog --window --gpu --route=/text
+dotnet run --project samples --no-build -- catalog --window --gpu --route=/window
 ```
 
 - **计数器** 用 `Grid` 排列两个 `StepButton` 自定义组件，支持增减和复位，负数显示为红色。可在 [绑定测试](../tests/Checks.kt) 中查看组件构建次数和元素身份断言。
 - **我的任务** 输入标题后按回车或点击 **添加任务**。空白输入会禁用添加按钮，添加后焦点回到输入框。任务支持完成、撤销和删除。点击一项的 **删除**，再点击 **反转顺序**，可以看到删除确认按钮随原任务一起移动。这是稳定 Key 保留组件局部状态的例子。
 
-[宿主](../src/AwAUI.Kotlin.Hosting/Application.kt) 显式注册平台后端，再通过 `UsePlatformDetect()` 启动窗口。四个示例均可在 `--window` 后传入 `--gpu`。控制台会打印实际渲染后端。Linux 可用 `AWAUI_LINUX_BACKEND=x11` 或 `wayland` 选择后端。本版已在 macOS arm64 上验证原生窗口，初版也验证过 Linux X11。
+[宿主](../src/AwAUI.Kotlin.Hosting/Application.kt) 显式注册平台后端，由 AwAUI 0.3.8 自动选择当前系统的实现和默认文本引擎。四个示例均可在 `--window` 后传入 `--gpu`。控制台会打印实际渲染后端。Linux 可用 `AWAUI_LINUX_BACKEND=x11` 或 `wayland` 选择后端。本版已在 macOS arm64 上验证原生窗口，初版也验证过 Linux X11。
 
 Linux 上可选运行 `./scripts/x11-smoke.sh`。需要 `xvfb`、`xauth` 以及可导入 `Xlib` 的 Python 3。测试在独立的 Xvfb 显示器中启动两个窗口，发送点击，检查像素变化，再请求关闭。
 
@@ -162,6 +164,34 @@ ScrollView(spacing = 10) {
 | 生命周期 | 覆写 `onAppear()`、`onDisappear()`。在 `body()` 中按稳定顺序调用 `effect(key) { ... }`，用 `onDispose { ... }` 注册依赖变化和卸载时的清理。 |
 
 内联 CSS 和绑定按调用顺序组合，同名属性以后写的为准。要给内外两层设置不同背景或边距，请显式嵌套布局。复用样式可参考 [Styles.kt](../samples/Styles.kt) 中的扩展函数。
+
+### 文本编辑、选区与高亮
+
+文本和输入控件使用 UTF-16 下标，范围包括起点、排除终点。`ref()` 在组件上保留对已挂载元素的引用。输入框的 `select` 会先请求焦点，只读文字则使用所在窗口的选区，支持跨段落选择。
+
+```kotlin
+private val editor = ref()
+private var note by state("河流穿过山谷")
+private var composing by state(false)
+private var showCaret by state(false)
+
+override fun body() = ui {
+    VStack {
+        TextEditor("手记", ::note).ref(editor)
+            .onCompositionStart { composing = true }
+            .onCompositionEnd { composing = false }
+        Button("定位末尾") { showCaret = editor.select(note.length, note.length) }
+            .disabled { composing }
+        Popup(::showCaret, anchor = { editor.caretRect() }) { Text("插入位置") }
+    }
+}
+```
+
+`.onCompositionUpdate` 的 `Data` 是当前组字内容。`.onSelectionChange` 提供输入框的选区范围和文字。`.onCopy`、`.onCut`、`.onPaste` 接收原生剪贴板事件，可用 `PreventDefault()` 取消默认操作。鼠标双击使用 `.onDoubleClick`，触摸手势继续使用 `.onDoubleTapGesture`。
+
+`.highlight(0, 2, Color.green, Color.white)` 标记一段文字。`.highlights(listOf(...))` 批量设置 `Highlight`，传空列表可清除。颜色使用十六进制字面量。持久高亮与临时选区互相独立，见[查找与选区示例](../samples/catalog/TextPage.kt)。
+
+[Popup](../src/AwAUI.Kotlin.Controls/Popup.kt) 位于 `awaui.kotlin.controls`。锚点可用元素引用、窗口坐标下的 `AwAUI.Rect` 或返回可空矩形的函数。零宽光标和单点都有效，返回 `null` 会暂时隐藏浮层。选区定位可以使用 `Root?.Selection?.GetSelectionBounds()`。浮层默认保留编辑焦点，按 Esc 或点击外部会回写显示状态。
 
 ### 手势与滚动
 
@@ -323,7 +353,15 @@ fun main() {
 
 默认使用 `Renderer.Software`。GPU 模式先注册平台，再由 AwAUI 选择可用后端。上例的 `css` 和 `Studio` 来自示例工程。也可以传入自定义 `RenderBackend`。用 `fonts { ... }` 配置字体集合，`devTools { ... }` 启用调试工具，`singleInstance("app.id") { ... }` 接收再次启动的参数。可以声明多个 `window`，第一扇是主窗口，最后一扇关闭时退出。旧入口 `window(root, title, size, css)` 继续可用。
 
+### 窗口与标题栏
+
+`window { ... }` 可设置 `decorations`、`backdrop`、`cornerPreference`、`windowTheme`、`topmost` 和 `resizable`。窗口样式使用 `AwAUI.Platform` 的原生枚举。窗口显示后无法更改装饰模式，图鉴通过 `Window.openWindow` 创建独立的子窗口来预览配置。用 `.windowRegion(WindowRegion.caption)` 标记自绘标题栏，按钮等交互区域可单独标记为 `client` 或 `close`。
+
+平台能力以窗口的 `Capabilities` 为准。[窗口示例](../samples/catalog/WindowPage.kt) 会按平台禁用不支持的选项。在离屏模式下没有桌面父窗口，仍可预览布局。
+
 ### 标准控件与 Fluent 主题
+
+AwAUI 0.3.8 在没有应用主题声明时自动安装 Fluent。计数器、任务和星轨使用自己的样式，在示例入口通过 `AppTheme.Use(AppTheme.None)` 退出默认主题。图鉴沿用 Fluent，并在 Kotlin 样式表中覆盖色值。
 
 引用 `kAwA.Controls` 和 `kAwA.Themes`，导入 `awaui.kotlin.*`、`awaui.kotlin.controls.*` 和 `awaui.kotlin.themes.*`。在 `application` 里调用 `theme(Theme.system)`。离屏渲染时使用 `headless(root, size, css, { it.theme() }) { host, platform -> ... }`。用 `Root!!.theme(Theme.dark)` 切换当前窗口，`Theme.light`、`Theme.system` 和 `Theme.highContrast` 可分别选择浅色、跟随系统和高对比度。用 `Root!!.compact(true)` 启用紧凑布局。`ThemeColors` 可定制强调色、背景、表面和文字颜色。
 
@@ -385,7 +423,7 @@ Table(rows, key = Station::id) {
 }.height(400)
 ```
 
-表格另需导入 `awaui.kotlin.datagrid.*`。`editableColumn` 和 `checkColumn` 需要公开可写的属性引用。点击列标题排序，选中可编辑单元格后按回车或 F2 编辑，回车提交，Esc 取消。列表、网格和表格接收内存中的数据集合，将行引用交给原生控件，按可见区域及其附近范围创建节点。滚出视口的行会卸载，持久状态应放在数据对象中。完整示例见 [DataPages.kt](../samples/catalog/DataPages.kt)。
+表格另需导入 `awaui.kotlin.datagrid.*`。属性列通过 `DataGridTextColumn.Create` 和 `DataGridCheckBoxColumn.Create` 把 Kotlin 属性引用转换成强类型读写委托，无需按字符串查找 CLR 属性。`editableColumn` 和 `checkColumn` 需要可写的属性引用。点击列标题排序，选中可编辑单元格后按回车或 F2 编辑，回车提交，Esc 取消。列表、网格和表格接收内存中的数据集合，将行引用交给原生控件，按可见区域及其附近范围创建节点。滚出视口的行会卸载，持久状态应放在数据对象中。完整示例见 [DataPages.kt](../samples/catalog/DataPages.kt)。
 
 ## 本地打包
 

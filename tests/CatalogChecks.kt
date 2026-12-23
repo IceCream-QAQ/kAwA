@@ -10,12 +10,14 @@ import AwAUI.UI.ManualUIClock
 import AwAUI.UI.UIRoot
 import System.TimeSpan
 import awaui.kotlin.*
+import awaui.kotlin.datagrid.Table
+import awaui.kotlin.datagrid.sortable
 import awaui.kotlin.hosting.headless
 import awaui.kotlin.themes.*
 import samples.catalog.Catalog
 import samples.catalog.catalogCss
 
-private fun Element.collect(matches: (Element) -> Boolean): List<Element> {
+internal fun Element.collect(matches: (Element) -> Boolean): List<Element> {
     val found = mutableListOf<Element>()
     fun visit(el: Element) {
         if (matches(el)) found.add(el)
@@ -25,7 +27,7 @@ private fun Element.collect(matches: (Element) -> Boolean): List<Element> {
     return found
 }
 
-private fun gallery(run: (UIRoot, HeadlessWindow, () -> Unit) -> Unit) {
+internal fun gallery(run: (UIRoot, HeadlessWindow, () -> Unit) -> Unit) {
     headless(Catalog(), Size(1100f, 748f), catalogCss, { it.theme() }) { host, platform ->
         val clock = ManualUIClock()
         host.Root.Clock = clock
@@ -160,6 +162,8 @@ fun catalogTable() = gallery { root, window, frame ->
     val table = root.element("stations")
     val grid = table.Owner as DataGrid
     check(grid.IsVirtualized && grid.RowCount == 10000)
+    check(grid.ActiveColumns[0].Binding == null && grid.ActiveColumns[0].ValueGetter != null)
+    check(grid.ActiveColumns[1].ValueSetter != null && grid.ActiveColumns[1].ValueType!!.FullName == "System.String")
     val rows = table.collect { it.HasClass("aw-datagrid-row") }.size
     check(rows in 1..50)
     val header = table.collect { it.HasClass("aw-datagrid-column-header") }.first()
@@ -187,4 +191,22 @@ fun catalogTable() = gallery { root, window, frame ->
     frame()
     check(table.Owner === grid && grid.ActiveColumns[0].SortDirection == DataGridSortDirection.Descending)
     println("10,000 records: $rows table rows mounted initially")
+}
+
+private class TestRow(var number: Int, var selected: Boolean)
+
+fun columnDelegates() {
+    val row = TestRow(7, false)
+    ui {
+        Table(listOf(row)) {
+            val number = editableColumn("Number", TestRow::number).sortable()
+            val selected = checkColumn("Selected", TestRow::selected).sortable()
+            check(number.Binding == null && number.ValueType!!.FullName == "System.Int32")
+            check(selected.Binding == null && selected.ValueType!!.FullName == "System.Boolean")
+            check(number.ValueGetter!!.invoke(row) == 7 && selected.ValueGetter!!.invoke(row) == false)
+            number.ValueSetter!!.invoke(row, 42)
+            selected.ValueSetter!!.invoke(row, true)
+            check(row.number == 42 && row.selected)
+        }
+    }
 }

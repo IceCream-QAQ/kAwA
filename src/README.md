@@ -8,15 +8,15 @@ Custom views compose alongside built-in controls and share the same styling and 
 
 | Package | Kotlin import | Features |
 | --- | --- | --- |
-| kAwA | `awaui.kotlin.*` | Views, state, layout, gestures, navigation, overlays, drawing and animation |
-| kAwA.Hosting | `awaui.kotlin.hosting.*` | Desktop windows and headless rendering |
+| kAwA | `awaui.kotlin.*` | Views, state, layout, gestures, text selection, highlights, IME events, navigation, overlays, drawing and animation |
+| kAwA.Hosting | `awaui.kotlin.hosting.*` | Desktop windows, title bars, backdrops, owned windows and headless rendering |
 | kAwA.Icons | `awaui.kotlin.icons.*` | Lucide 1.56.0, named lookup, typed icons and lazy SVG rendering |
 | kAwA.Style | `awaui.kotlin.style.*` | Typed inline CSS, reactive declarations, selectors, variables and media rules |
 | kAwA.Router | `awaui.kotlin.router.*` | URL routing, parameters, nested layouts, guards and stateful branches |
-| kAwA.Controls | `awaui.kotlin.controls.*` | Forms, selection, tabs, tree views, split views, virtual lists and grids |
+| kAwA.Controls | `awaui.kotlin.controls.*` | Forms, anchored popups, selection, tabs, tree views, split views, virtual lists and grids |
 | kAwA.Themes | `awaui.kotlin.themes.*` | Per-window Fluent light, dark, system and high-contrast modes, compact density and custom colors |
 | kAwA.Localization | `awaui.kotlin.localization.*` | Reactive translations, locale fallback, ICU plural rules and JSON, XML and PO resources |
-| kAwA.DataGrid | `awaui.kotlin.datagrid.*` | Typed columns, editing, sorting, selection and row virtualization |
+| kAwA.DataGrid | `awaui.kotlin.datagrid.*` | Delegate-backed columns, editing, sorting, selection and row virtualization |
 
 The Icons package includes the Lucide and Feather notices in `LICENSE-Lucide`.
 

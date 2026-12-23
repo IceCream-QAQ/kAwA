@@ -8,16 +8,15 @@ import kotlin.math.sin
 
 internal val landscapes = listOf("mist", "forest", "ocean", "dusk")
 
-private class Preview(initial: CatalogState) : KComponent<CatalogState>(initial) {
+/** The editor and both window previews repaint from the same scene inputs. */
+internal class LandscapePreview(initial: CatalogState) : KComponent<CatalogState>(initial) {
     override fun body() = ui {
         val night = props.night
         val birds = props.birds
         val height = props.altitude.toInt()
         val palette = props.palette
         val version = palette * 1000 + height + (if (night) 200 else 0) + (if (birds) 400 else 0)
-        Canvas(version) { valley(palette, height, night, birds) }
-            .id("landscape")
-            .fillWidth().expanded().cornerRadius(8).css("overflow:hidden")
+        Canvas(version) { valley(palette, height, night, birds) }.fillWidth().expanded()
     }
 }
 
@@ -33,7 +32,7 @@ internal class LandscapePage(initial: CatalogState) : KComponent<CatalogState>(i
                         Text { m.t(landscapes[m.palette]) + "  ·  " + m.t(if (m.night) "nightLabel" else "day") }
                             .classes("pill").id("scene-caption")
                     }
-                    Preview(m)
+                    LandscapePreview(m).id("landscape").cornerRadius(8).css("overflow:hidden")
                 }.classes("panel").fillHeight().expanded()
 
                 VStack(spacing = 18) {

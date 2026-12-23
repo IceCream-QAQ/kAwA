@@ -13,7 +13,7 @@
 | 项目 | 本次使用 |
 | --- | --- |
 | DotKt.Sdk、DotKt.Toolchain、DotKt.Stdlib | 0.9.37，SDK 与工具链元数据标有 Kotlin 2.4.21，[6ed5f06](https://github.com/tmyt/dotkt/tree/6ed5f06aca8823d487132f63b6a65fe3133c94f0) |
-| AwAUI.UI、Headless、Desktop 各平台及其 AwAUI 传递包 | 0.2.19，[f556643](https://github.com/AwAUI/AwAUI/tree/f55664328f89284358560378fc9c0b763b7dd84c) |
+| AwAUI.UI、Headless、Desktop 各平台及其 AwAUI 传递包 | 0.3.8，[9062ca0](https://github.com/AwAUI/AwAUI/tree/9062ca023bb65551da961185d8ce5f049c9c63c0) |
 | 初版验证环境 | Debian 13 x86-64，OpenJDK JRE 21.0.13，无 `javac`，.NET SDK 10.0.405，Runtime 10.0.16，目标 `net10.0` |
 | SwiftUI 风格 DSL 验证环境 | macOS 15.4 arm64，Java 21，.NET SDK 10.0.405，Runtime 10.0.16，目标 `net10.0`。示例与测试用 Debug，独立 NuGet 消费工程用 Release |
 | 平台及渲染 | AwAUI Headless 使用软件渲染器。macOS AppKit 验证了 Software 和 GPU (Metal) 两种后端。初版的 Linux X11 验证在独立 Xvfb 上运行 |
@@ -21,6 +21,8 @@
 DotKt [安装说明](https://github.com/tmyt/dotkt/blob/6ed5f06aca8823d487132f63b6a65fe3133c94f0/docs/user/getting-started.md)、[互操作说明](https://github.com/tmyt/dotkt/blob/6ed5f06aca8823d487132f63b6a65fe3133c94f0/docs/user/using-dotnet-from-kotlin.md) 和 [支持清单](https://github.com/tmyt/dotkt/blob/6ed5f06aca8823d487132f63b6a65fe3133c94f0/docs/user/supported-features.md) 是选型依据。构建机需要 Java 21+ 运行 Kotlin 前端，工具链要求 .NET 10.0.12 或更高的 10.0 补丁版本。使用 JRE 即可。这里没有验证 `net11.0`。
 
 ## Kotlin 与 AwAUI 的边界
+
+文中保留了初次验证时指向 AwAUI 0.2.19 的源码链接和复现记录。当前版本的兼容性回归使用上表中的 0.3.8。
 
 | 功能 | 复用和封装方式 |
 | --- | --- |
@@ -32,7 +34,7 @@ DotKt [安装说明](https://github.com/tmyt/dotkt/blob/6ed5f06aca8823d487132f63
 | 导航与浮层 | [Navigation.kt](../src/AwAUI.Kotlin/Navigation.kt) 将环境与路由交给 `Context`、`RouteTable`、`NavigationHost` 和 `Navigator`。导航容器用单格 CSS Grid 把可用高度传给当前页。[Presentation.kt](../src/AwAUI.Kotlin/Presentation.kt) 在原生 `Portal` 中显示面板，在挂载期间管理焦点、滚动与指针锁。 |
 | 手势与动画 | [Interaction.kt](../src/AwAUI.Kotlin/Interaction.kt) 在按下事件的捕获阶段为挂载元素注册原生识别器。[Animation.kt](../src/AwAUI.Kotlin/Animation.kt) 在 `BindVisual` 中修改 `VisualProps`，使用 `UIClock` 调度帧并用 `SpringSimulation` 计算弹簧进度。动画中断时从最近显示的值开始，卸载后待执行的回调会停止排帧。 |
 | 绘图与互操作 | [Drawing.kt](../src/AwAUI.Kotlin/Drawing.kt) 封装 `DrawingSurface`、`GpuViewport` 和 `NativeViewHost`。核心库通过 AwAUI.UI 已有的传递依赖引用 Foundation、Graphics 和 Platform，桌面后端仍由宿主独立引用。 |
-| 标准控件与表格 | [Controls](../src/AwAUI.Kotlin.Controls) 返回 AwAUI.Controls 的原生组件。控件的样式和事件由上游 Props 协议接收。虚拟列表与网格复用 `ItemsRepeater`，[表格](../src/AwAUI.Kotlin.DataGrid/Table.kt) 用 Kotlin 属性引用的名称绑定 CLR 公开属性，交给原生 DataGrid 排序、编辑和虚拟化。 |
+| 标准控件与表格 | [Controls](../src/AwAUI.Kotlin.Controls) 返回 AwAUI.Controls 的原生组件。控件的样式和事件由上游 Props 协议接收。虚拟列表与网格复用 `ItemsRepeater`，[表格](../src/AwAUI.Kotlin.DataGrid/Table.kt) 以 Kotlin 属性引用生成强类型读写委托，交给原生 DataGrid 排序、编辑和虚拟化。 |
 | 主题与翻译 | [Themes](../src/AwAUI.Kotlin.Themes/Theme.kt) 按窗口安装 Fluent 样式并切换主题。 [Localization](../src/AwAUI.Kotlin.Localization/Translations.kt) 使用原生 `LocalizationManager`、`LocalizationProvider` 和 JSON、XML、PO 数据源。 |
 | 宿主 | [Application.kt](../src/AwAUI.Kotlin.Hosting/Application.kt) 先注册桌面平台再选择渲染器。通过 `RunApplication` 和原生 `Window(options)` 保留尺寸限制。[Window.kt](../src/AwAUI.Kotlin.Hosting/Window.kt) 使用 `CreateHost` 离屏渲染。运行结束时恢复 `Reactive.CurrentThreadDispatcher` 并释放构建器。 |
 
@@ -52,7 +54,7 @@ DotKt [安装说明](https://github.com/tmyt/dotkt/blob/6ed5f06aca8823d487132f63
 
 ## 自动化验证结果
 
-在 macOS arm64 上执行 [scripts/verify.sh](../scripts/verify.sh)，锁定还原与构建成功，0 警告、0 错误，**37 组检查全部通过**。四个示例的首帧来自本次软件渲染。使用不同平台的系统字体时，字形和文本宽度可能不同。
+在 macOS arm64 上执行 [scripts/verify.sh](../scripts/verify.sh)，锁定还原与构建成功，0 警告、0 错误，**42 组检查全部通过**。四个示例的首帧来自本次软件渲染。使用不同平台的系统字体时，字形和文本宽度可能不同。
 
 Counter 使用 `var count by state(0)`。Todo 用同一套泛型委托处理布尔值、文本和任务列表。委托的读取位置决定更新范围。数字标签在 `Text.Bind` 内读取计数，增减和复位只更新文本。删除确认状态在 `TaskRow.body` 中决定分支，切换时由 AwAUI 协调该行的子节点。
 
@@ -94,7 +96,12 @@ Counter 使用 `var count by state(0)`。Todo 用同一套泛型委托处理布�
 | 路由 | [34. URL 导航](../tests/RouterChecks.kt) | 核对命名 URL、静态路径优先级、类型约束、查询、重定向、守卫、404、延迟页面、参数更新、结果回传、后退和公共布局复用。 |
 | 路由 | [35. 独立分支](../tests/RouterChecks.kt) | 在两个有独立栈的分支之间来回切换，验证返回时原先的元素引用保持不变。 |
 | 图鉴 | [36. 图标搜索与详情](../tests/StyleAndIconChecks.kt) | 真实文本输入筛选图标，点击图形打开路径详情，调整大小和反色，检查代码片段同步变化。返回后原网格、输入值和工具栏保持不变。 |
-| CLR 启动 | [37. 注册前后对照](../tests/Checks.kt) | 新进程在注册前无法创建桌面平台，注册后得到当前系统的后端。macOS 为 `macOS / AwAUI.MacOS`，初版 Linux 验证为 `Linux / AwAUI.X11`。 |
+| 数据表格 | [37. 强类型列](../tests/CatalogChecks.kt) | 整数和布尔属性通过委托读写，保留 CLR 类型，属性名绑定为空。 |
+| 文本 | [38. 编辑事件](../tests/EditingChecks.kt) | 输入框选区、复制剪切、拦截粘贴、组字中的回车和中文提交。 |
+| 文本 | [39. 跨段选择](../tests/EditingChecks.kt) | 跨段选区几何、清除选区后保留高亮、零面积矩形锚点和 Esc 关闭。 |
+| 图鉴 | [40. 文本编辑页](../tests/EditingChecks.kt) | 光标定位、选区浮层随文字更新、查找、组字、切换语言和重置。 |
+| 图鉴 | [41. 子窗口](../tests/ApplicationChecks.kt) | 模拟桌面打开、重建和关闭预览窗，验证标题栏和关闭按钮命中区域。 |
+| CLR 启动 | [42. 注册前后对照](../tests/Checks.kt) | 新进程在注册前无法创建桌面平台，注册后得到当前系统的后端。macOS 为 `macOS / AwAUI.MacOS`，初版 Linux 验证为 `Linux / AwAUI.X11`。 |
 
 第 1、2 组保护可观察的结构边界。结合 [DSL 全部实现](../src/AwAUI.Kotlin) 的源码检查，作用域没有跨帧缓存、旧树、观察者表或更新队列。黑盒测试本身无法形式化证明任意实现内部绝无重复算法。`tests` 中用于按 id 查找元素的遍历只读取框架已挂载的树。
 
@@ -102,15 +109,19 @@ Counter 使用 `var count by state(0)`。Todo 用同一套泛型委托处理布�
 
 ### 控件图鉴
 
-[控件图鉴](catalog.png) 的默认窗口为 1100×748。在本机首帧上，10,000 条记录的列表挂载了 12 行，三列网格挂载了 18 张色卡，表格挂载了 12 行。测试用数量上限断言，允许窗口尺寸、预取策略和字体影响具体数量。虚拟化节省的是渲染节点。数据源仍然在内存中，构建原生集合时会复制记录引用。表格可编辑字段需要公开的 CLR setter，当前用普通 .NET 运行时验证，未验证裁剪和 NativeAOT。
+[控件图鉴](catalog.png) 的默认窗口为 1100×748。在本机首帧上，10,000 条记录的列表挂载了 12 行，三列网格挂载了 18 张色卡，表格挂载了 12 行。测试用数量上限断言，允许窗口尺寸、预取策略和字体影响具体数量。虚拟化节省的是渲染节点。数据源仍然在内存中，构建原生集合时会复制记录引用。当前用普通 .NET 运行时验证强类型属性列，未验证裁剪和 NativeAOT。
 
 使用临时 AppKit 测试程序启动控件图鉴，窗口报告 `GPU (Metal)`。在窗口内操作夜景开关、太阳高度、深色模式和语言按钮，再依次访问各分类。窗口标题也会随语言变化。主题、编辑、排序和虚拟化的具体断言见 [CatalogChecks.kt](../tests/CatalogChecks.kt)。
+
+升级至 0.3.8 时，导航容器的单行 Grid 可能被内容撑开，使列表和表格分别挂载全部 10,000 行，星轨详情页无法滚动。导航与路由宿主改用 `minmax(0px,1fr)`，图鉴面板允许 `min-height:0`。图标页在本机首屏挂载 35 个图标，测试也会检查其挂载数量。
+
+在 macOS 上以 Metal 启动图鉴，验证了光标与选区浮层、系统标题栏、扩展标题栏、无边框窗口和子窗口关闭。中文组字与剪贴板测试使用 Headless 输入客户端，不会操作系统剪贴板。
 
 ### 图标、样式与 URL 路由
 
 [图标模块](../src/AwAUI.Kotlin.Icons) 以 Lucide 1.56.0 为准，包含 2,143 个文件名。按 SVG 绘制内容合并别名后有 1,878 个图形。14 组不同文件名生成同一个 Kotlin 属性名，生成器会核对它们是否确实指向同一图形。单独用 CLR 反射读回 2,129 个图标属性，得到 1,878 个不同的非空文档。图标包随附 `LICENSE-Lucide`。
 
-[主题样式](../samples/catalog/Styles.kt) 以 Kotlin 类型化规则生成 CSS，沿用原生解析、布局、伪类和媒体查询。图鉴原有七页和新图标页通过 [Router](../src/AwAUI.Kotlin.Router) 的同一布局壳渲染。页面工厂使用本次导航的 `RouteContext`。全局的 `useRoute()` 会跟随最前面的页面变化，后台条目不应拿它当自己的构造参数。
+[主题样式](../samples/catalog/Styles.kt) 以 Kotlin 类型化规则生成 CSS，沿用原生解析、布局、伪类和媒体查询。图鉴十个页面通过 [Router](../src/AwAUI.Kotlin.Router) 的同一布局壳渲染。页面工厂使用本次导航的 `RouteContext`。全局的 `useRoute()` 会跟随最前面的页面变化，后台条目不应拿它当自己的构造参数。
 
 AwAUI.Router 的 `GoBranchAsync` 在切回已访问分支时重新访问分支栈顶地址。分支内默认允许复用，普通页面则默认在参数变化时创建新实例。原生 `Pop` 会把内存历史的最后一个地址替换成返回目标，可能形成两个相邻的相同 URL。封装的 `back()` 在没有可弹出的页面时跳过这些重复项。浏览器历史仍使用原生机制。本次验证使用内存历史，没有运行浏览器或文件路由生成器。
 
@@ -135,7 +146,7 @@ PASS X11 My tasks 620x420, mapped, painted, clicked, repainted, closed
 
 按 [本地打包说明](guide.md#本地打包) 构建 9 个 Release 包，包括核心库、宿主以及 Controls、Themes、Localization、DataGrid、Icons、Style 和 Router。每个包使用 Apache-2.0 许可表达式，主程序集在 `lib/net10.0/` 下。上游库通过 NuGet 依赖引用。
 
-在仓库外创建独立 DotKt 工程，指定独立的 `NUGET_PACKAGES` 和本机依赖回退源，只显式引用这 9 个本地开发包。直接编译[开发指南](guide.md)中的 `Counter` 和自定义 `CountLabel`，离屏依次点击加号和减号，文本为 `Count: 0`、`Count: 1`、`Count: 0`，元素引用保持不变。同一个独立工程还编译了星轨动效工作室和控件图鉴。星轨、控件图鉴首页和直达地址 `/icons/search` 的三张软件渲染首帧分别与仓库 Debug 工程的输出逐字节一致。
+早期验证在仓库外创建独立 DotKt 工程，指定独立的 `NUGET_PACKAGES` 和本机依赖回退源，只显式引用这 9 个本地开发包。直接编译[开发指南](guide.md)中的 `Counter` 和自定义 `CountLabel`，离屏依次点击加号和减号，文本为 `Count: 0`、`Count: 1`、`Count: 0`，元素引用保持不变。同一个独立工程还编译了星轨动效工作室和控件图鉴。星轨、控件图鉴首页和直达地址 `/icons/search` 的三张软件渲染首帧分别与仓库 Debug 工程的输出逐字节一致。
 
 ## 互操作问题和最小复现
 
@@ -171,7 +182,7 @@ Expected PlatformNotSupportedException: AwAUI.Desktop 没有为目标平台引�
 After Register: Linux / AwAUI.X11
 ```
 
-宿主在 `UsePlatformDetect()` 之前直接调用 [LinuxDesktopBackend.Register](https://github.com/AwAUI/AwAUI/blob/f55664328f89284358560378fc9c0b763b7dd84c/src/AwAUI.Desktop.Linux/LinuxDesktopBackend.cs)、[WindowsDesktopBackend.Register](https://github.com/AwAUI/AwAUI/blob/f55664328f89284358560378fc9c0b763b7dd84c/src/AwAUI.Desktop.Windows/WindowsDesktopBackend.cs) 和 [MacOSDesktopBackend.Register](https://github.com/AwAUI/AwAUI/blob/f55664328f89284358560378fc9c0b763b7dd84c/src/AwAUI.Desktop.macOS/MacOSDesktopBackend.cs)。三个入口都有 OS 判断。宿主为简化原型携带三个平台包，核心库不引用任何桌面包。初版在 Linux 上确认 Windows 和 macOS 入口不会覆盖 Linux 注册。重构后在 macOS 上也确认了本机后端注册和窗口行为。Headless 显式传入平台对象，完全不需要这些注册。该结果不能外推为 CLR 不执行已编译程序集里的模块初始化器。
+宿主在平台自动检测之前直接调用 [LinuxDesktopBackend.Register](https://github.com/AwAUI/AwAUI/blob/f55664328f89284358560378fc9c0b763b7dd84c/src/AwAUI.Desktop.Linux/LinuxDesktopBackend.cs)、[WindowsDesktopBackend.Register](https://github.com/AwAUI/AwAUI/blob/f55664328f89284358560378fc9c0b763b7dd84c/src/AwAUI.Desktop.Windows/WindowsDesktopBackend.cs) 和 [MacOSDesktopBackend.Register](https://github.com/AwAUI/AwAUI/blob/f55664328f89284358560378fc9c0b763b7dd84c/src/AwAUI.Desktop.macOS/MacOSDesktopBackend.cs)。三个入口都有 OS 判断。宿主为简化原型携带三个平台包，核心库不引用任何桌面包。初版在 Linux 上确认 Windows 和 macOS 入口不会覆盖 Linux 注册。重构后在 macOS 上也确认了本机后端注册和窗口行为。Headless 显式传入平台对象，完全不需要这些注册。该结果不能外推为 CLR 不执行已编译程序集里的模块初始化器。
 
 ### 2. 泛型 class 字面量与物理 CLR 基类不同
 

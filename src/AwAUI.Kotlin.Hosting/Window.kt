@@ -19,7 +19,7 @@ private fun builder(title: String, size: Size, css: String): AwAppBuilder {
     options.Title = title
     options.Size = size
     return AwAppBuilder.Create().UseWindowOptions(options)
-        .UseSoftwareRenderer().UseDefaultTextEngine().UseStyleSheet(css, "app.css")
+        .UseSoftwareRenderer().UseStyleSheet(css, "app.css")
 }
 
 /** Each AwAUI backend checks the OS itself. DotKt skips the C# bootstrap sources. */

@@ -182,5 +182,10 @@ fun main() {
     test("router guards, parameters, history, lazy page and pop result") { routePipeline() }
     test("independent stateful shell branches") { routeBranches() }
     test("gallery shell, searchable icons and nested route return") { catalogIconNavigation() }
+    test("delegate-backed numeric and checkbox columns") { columnDelegates() }
+    test("input selection, clipboard cancellation, IME composition and Enter") { textEditingEvents() }
+    test("cross-paragraph selection, highlights and point-anchored popup") { selectionAndPopup() }
+    test("gallery editor, caret and selection popups, search and locale") { catalogEditor() }
+    test("gallery owned windows, custom caption and native close regions") { catalogWindows() }
     test("explicit desktop registration") { registration() }
 }

@@ -7,7 +7,7 @@ from pathlib import Path
 
 TARGET = Path(__file__).resolve().parents[1] / "src" / "AwAUI.Kotlin.Icons"
 SHA256 = "176ce6fb71be02910852cc5e243cac2399e85c13465ae1e742cb7a534eacb44a"
-# Reuse parsed documents from AwAUI.Icons.Lucide 0.2.19 when available.
+# Reuse parsed documents from AwAUI.Icons.Lucide when available.
 NATIVE = set("""
 ArrowDown ArrowLeft ArrowRight Bell Calendar Check ChevronDown ChevronLeft ChevronRight
 ChevronUp ChevronsUpDown CircleCheck Circle Copy Ellipsis Folder GripVertical Info LayoutDashboard

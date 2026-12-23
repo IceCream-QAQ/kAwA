@@ -17,12 +17,17 @@ kAwA 为 [AwAUI](https://github.com/AwAUI/AwAUI) 提供 SwiftUI 风格的声明�
 
 ## 控件图鉴
 
-[控件图鉴](samples/catalog)把表单、导航、图标和数据视图放在同一个窗口里。八个页面共用一套路由和一份用 [Kotlin CSS DSL](samples/catalog/Styles.kt) 编写的样式表。切换主题或中英文时，山景的配色、光照和飞鸟等设置都会保留。
+[控件图鉴](samples/catalog)的十个页面共用一套路由和一份用 [Kotlin CSS DSL](samples/catalog/Styles.kt) 编写的样式表。切换主题或中英文时，山景的配色、光照和飞鸟等设置都会保留。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/catalog-dark.png">
   <img src="docs/screenshots/catalog-light.png" alt="控件图鉴中的山谷预览，右侧的开关、滑块和下拉框实时控制画面">
 </picture>
+
+| [文本编辑](samples/catalog/TextPage.kt) | [窗口与标题栏](samples/catalog/WindowPage.kt) |
+| :--- | :--- |
+| ![在山谷手记中搜索并选中文字，浮层跟随选区](docs/screenshots/text.png) | ![窗口设置和当前平台支持的窗口能力](docs/screenshots/window.png) |
+| 输入法组字、选区和剪贴板事件实时显示。搜索高亮独立于当前选区。 | 预览窗口沿用山景设置，支持系统标题栏、扩展标题栏和无边框模式。 |
 
 | [Lucide 图标库](samples/catalog/IconGallery.kt) | [虚拟网格](samples/catalog/DataPages.kt) |
 | :--- | :--- |
@@ -31,6 +36,6 @@ kAwA 为 [AwAUI](https://github.com/AwAUI/AwAUI) 提供 SwiftUI 风格的声明�
 
 ## 项目状态
 
-kAwA 目前处于实验阶段，面向 .NET 10。桌面宿主支持多窗口、软件渲染和 GPU 渲染，也支持离屏绘制与交互测试。以上截图来自 macOS 上使用 Metal 渲染的实际窗口。
+kAwA 目前处于实验阶段，基于 AwAUI 0.3.8，面向 .NET 10。桌面宿主支持多窗口、软件渲染和 GPU 渲染，也支持离屏绘制与交互测试。以上截图来自 macOS 上使用 Metal 渲染的实际窗口。
 
 [示例源码](samples) · [开发指南](docs/guide.md) · [技术验证](docs/verification.md) · [Apache 2.0](LICENSE) · [图标许可](src/AwAUI.Kotlin.Icons/LICENSE-Lucide)

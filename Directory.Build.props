@@ -1,7 +1,7 @@
 <Project>
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
-    <AwAUIVersion>[0.2.19]</AwAUIVersion>
+    <AwAUIVersion>[0.3.8]</AwAUIVersion>
     <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
     <Version>0.1.0-dev</Version>
     <Authors>IceCream</Authors>

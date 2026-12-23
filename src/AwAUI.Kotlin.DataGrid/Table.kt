@@ -29,7 +29,9 @@ fun <C : DataGridColumn> C.flex(weight: Double = 1.0): C {
 }
 
 fun <C : DataGridColumn> C.sortable(): C {
-    require(!Binding.isNullOrEmpty() || !SortMemberPath.isNullOrEmpty()) { "Sorting requires a property" }
+    require(ValueGetter != null || SortValueGetter != null || !Binding.isNullOrEmpty() || !SortMemberPath.isNullOrEmpty()) {
+        "Sorting requires a value or sort key"
+    }
     CanUserSort = true
     return this
 }
@@ -38,29 +40,30 @@ fun <C : DataGridColumn> C.sortable(): C {
 class Columns<T : Any> internal constructor() {
     internal val columns = ClrList<DataGridColumn>()
 
-    private fun <C : DataGridColumn> add(column: C, title: String, property: String?, editable: Boolean): C {
-        column.Header = title
-        column.Binding = property
-        column.IsReadOnly = !editable
+    private fun <C : DataGridColumn> add(column: C): C {
         column.CanUserSort = false
         columns.Add(column)
         return column
     }
 
-    fun column(title: String, property: KProperty1<T, *>): DataGridTextColumn =
-        add(DataGridTextColumn(), title, property.name, false)
+    // Keep TValue in the CLR signature so the native editor parses numbers as numbers.
+    fun <V> column(title: String, property: KProperty1<T, V>): DataGridTextColumn =
+        add(DataGridTextColumn.Create<T, V>(title, { property.get(it) }, null, null, null, null))
 
     fun <V> editableColumn(title: String, property: KMutableProperty1<T, V>): DataGridTextColumn =
-        add(DataGridTextColumn(), title, property.name, true)
+        add(DataGridTextColumn.Create<T, V>(title, { property.get(it) },
+            { row, value -> property.set(row, value) }, null, null, null))
 
     fun checkColumn(title: String, property: KMutableProperty1<T, Boolean>): DataGridCheckBoxColumn =
-        add(DataGridCheckBoxColumn(), title, property.name, true)
+        add(DataGridCheckBoxColumn.Create<T>(title, { property.get(it) }, { row, value -> property.set(row, value) }))
 
     @Suppress("UNCHECKED_CAST")
     fun column(title: String, content: UiScope.(T) -> Unit): DataGridTemplateColumn {
-        val column = add(DataGridTemplateColumn(), title, null, false)
+        val column = DataGridTemplateColumn()
+        column.Header = title
+        column.IsReadOnly = true
         column.CellTemplate = { row -> ui { content(row as T) } }
-        return column
+        return add(column)
     }
 }
 

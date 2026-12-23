@@ -1,6 +1,7 @@
 package samples
 
 import AwAUI.Size
+import AwAUI.UI.AppTheme
 import AwAUI.UI.Node
 import awaui.kotlin.hosting.*
 import awaui.kotlin.themes.theme
@@ -26,8 +27,11 @@ fun main(args: Array<String>) {
         else -> error(usage)
     }
     val output = options.getOrNull(1) ?: "$demo.png"
-    val styles = if (demo == "catalog") catalogCss else css
     require(options.size < 3 || (output == "--window" && options[2] == "--gpu")) { usage }
+    require(output == "--window" || output.endsWith(".png")) { usage }
+    val styles = if (demo == "catalog") catalogCss else css
+    // These standalone demos supply their entire stylesheet. The gallery uses Fluent.
+    if (demo != "catalog") AppTheme.Use(AppTheme.None)
     if (output == "--window") {
         check(application {
             name = title
@@ -43,7 +47,6 @@ fun main(args: Array<String>) {
             }
         } == 0)
     } else {
-        require(output.endsWith(".png")) { usage }
         headless(root(), size, styles, { if (demo == "catalog") it.theme() }) { host, _ ->
             saveFrame(host, output)
             println("$title / ${host.BackendName} / rendered=${host.LastFrame.Rendered} / $output")

@@ -20,12 +20,14 @@ private fun HeadlessWindow.pointer(type: RawPointerEventType, at: Point, ms: Int
 
 fun gesturesAndDrop() {
     var doubles = 0
+    var clicks = 0
     var holds = 0
     var distance = 0f
     var payload = ""
     val content = ui {
         VStack {
             Text("double").id("d").height(40).onDoubleTapGesture { doubles++ }
+                .onDoubleClick { clicks = it.ClickCount }
             Text("hold").id("h").height(40)
                 .onDoubleTapGesture { doubles++ }
                 .onLongPressGesture { holds++ }
@@ -48,6 +50,7 @@ fun gesturesAndDrop() {
             window.pointer(RawPointerEventType.Up, point, ms + 10, false)
         }
         check(doubles == 1 && d.GestureRecognizers.Count == 1)
+        check(clicks == 2)
         val h = root.element("h").BoundingRect.Center
         window.pointer(RawPointerEventType.Down, h, 300, true)
         clock.Advance(TimeSpan.FromSeconds(1.0))
