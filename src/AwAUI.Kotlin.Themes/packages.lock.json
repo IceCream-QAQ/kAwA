@@ -270,14 +270,14 @@
           "AwAUI.Unicode": "0.3.8"
         }
       },
-      "kAwA": {
+      "evil-kt.kAwA": {
         "type": "Project",
         "dependencies": {
           "AwAUI.UI": "[0.3.8, 0.3.8]",
           "DotKt.Stdlib": "[0.9.37, )"
         }
       },
-      "kAwA.Hosting": {
+      "evil-kt.kAwA.Hosting": {
         "type": "Project",
         "dependencies": {
           "AwAUI.Desktop.Linux": "[0.3.8, 0.3.8]",

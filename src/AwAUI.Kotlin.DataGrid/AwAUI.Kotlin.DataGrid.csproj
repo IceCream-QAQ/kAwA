@@ -1,6 +1,6 @@
 <Project Sdk="DotKt.Sdk">
   <PropertyGroup>
-    <PackageId>kAwA.DataGrid</PackageId>
+    <PackageId>evil-kt.kAwA.DataGrid</PackageId>
     <Description>Typed sortable, editable and virtualized AwAUI tables for Kotlin.</Description>
   </PropertyGroup>
   <ItemGroup>

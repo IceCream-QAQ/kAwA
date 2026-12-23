@@ -1,6 +1,6 @@
 <Project Sdk="DotKt.Sdk">
   <PropertyGroup>
-    <PackageId>kAwA.Router</PackageId>
+    <PackageId>evil-kt.kAwA.Router</PackageId>
     <Description>Kotlin route builders and navigation for AwAUI.Router.</Description>
   </PropertyGroup>
   <ItemGroup>

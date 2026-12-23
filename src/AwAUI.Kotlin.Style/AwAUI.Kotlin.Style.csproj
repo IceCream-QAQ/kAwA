@@ -1,6 +1,6 @@
 <Project Sdk="DotKt.Sdk">
   <PropertyGroup>
-    <PackageId>kAwA.Style</PackageId>
+    <PackageId>evil-kt.kAwA.Style</PackageId>
     <Description>Typed inline styles and CSS stylesheets for kAwA.</Description>
   </PropertyGroup>
   <ItemGroup>

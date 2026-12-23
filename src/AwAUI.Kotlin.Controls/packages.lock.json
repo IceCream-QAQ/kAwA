@@ -128,7 +128,7 @@
         "resolved": "0.3.8",
         "contentHash": "xe2AqhtovISSn9kxeTXUDVn14n8JzIaQLlMkrxngS4Jp836/0oURcrUC6O8CEOg5mAXw3e7sa08vzfgQfOyweQ=="
       },
-      "kAwA": {
+      "evil-kt.kAwA": {
         "type": "Project",
         "dependencies": {
           "AwAUI.UI": "[0.3.8, 0.3.8]",

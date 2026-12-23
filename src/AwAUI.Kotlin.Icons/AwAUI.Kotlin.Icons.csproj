@@ -1,6 +1,6 @@
 <Project Sdk="DotKt.Sdk">
   <PropertyGroup>
-    <PackageId>kAwA.Icons</PackageId>
+    <PackageId>evil-kt.kAwA.Icons</PackageId>
     <Description>Lucide icons with lazy native SVG rendering for kAwA.</Description>
   </PropertyGroup>
   <ItemGroup>

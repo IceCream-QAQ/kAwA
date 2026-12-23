@@ -113,17 +113,17 @@ Linux 上可选运行 `./scripts/x11-smoke.sh`。需要 `xvfb`、`xauth` 以及�
 
 ## 接入 DotKt 项目
 
-| 模块 | Kotlin 包 | 用途 |
+| NuGet 包 ID | Kotlin 包 | 用途 |
 | --- | --- | --- |
-| [kAwA](../src/AwAUI.Kotlin/AwAUI.Kotlin.csproj) | `awaui.kotlin` | `View`、`KComponent<P>`、状态委托、布局、导航、浮层、动画、绘图和链式样式 |
-| [kAwA.Hosting](../src/AwAUI.Kotlin.Hosting/AwAUI.Kotlin.Hosting.csproj) | `awaui.kotlin.hosting` | 可选的 `application`、`window`、`headless` 和 `saveFrame` |
-| [kAwA.Controls](../src/AwAUI.Kotlin.Controls/AwAUI.Kotlin.Controls.csproj) | `awaui.kotlin.controls` | 标准控件、虚拟列表和虚拟网格 |
-| [kAwA.DataGrid](../src/AwAUI.Kotlin.DataGrid/AwAUI.Kotlin.DataGrid.csproj) | `awaui.kotlin.datagrid` | 可排序和编辑的虚拟化表格 |
-| [kAwA.Icons](../src/AwAUI.Kotlin.Icons) | `awaui.kotlin.icons` | Lucide 图标、名称查找与延迟缓存 |
-| [kAwA.Style](../src/AwAUI.Kotlin.Style) | `awaui.kotlin.style` | 类型化内联样式、选择器、CSS 变量与媒体查询 |
-| [kAwA.Router](../src/AwAUI.Kotlin.Router) | `awaui.kotlin.router` | URL 路由、嵌套布局、分支栈和守卫 |
-| [kAwA.Themes](../src/AwAUI.Kotlin.Themes/AwAUI.Kotlin.Themes.csproj) | `awaui.kotlin.themes` | Fluent 主题、紧凑模式和配色变量 |
-| [kAwA.Localization](../src/AwAUI.Kotlin.Localization/AwAUI.Kotlin.Localization.csproj) | `awaui.kotlin.localization` | 多语言、消息格式与外部语言资源 |
+| [evil-kt.kAwA](../src/AwAUI.Kotlin/AwAUI.Kotlin.csproj) | `awaui.kotlin` | `View`、`KComponent<P>`、状态委托、布局、导航、浮层、动画、绘图和链式样式 |
+| [evil-kt.kAwA.Hosting](../src/AwAUI.Kotlin.Hosting/AwAUI.Kotlin.Hosting.csproj) | `awaui.kotlin.hosting` | 可选的 `application`、`window`、`headless` 和 `saveFrame` |
+| [evil-kt.kAwA.Controls](../src/AwAUI.Kotlin.Controls/AwAUI.Kotlin.Controls.csproj) | `awaui.kotlin.controls` | 标准控件、虚拟列表和虚拟网格 |
+| [evil-kt.kAwA.DataGrid](../src/AwAUI.Kotlin.DataGrid/AwAUI.Kotlin.DataGrid.csproj) | `awaui.kotlin.datagrid` | 可排序和编辑的虚拟化表格 |
+| [evil-kt.kAwA.Icons](../src/AwAUI.Kotlin.Icons) | `awaui.kotlin.icons` | Lucide 图标、名称查找与延迟缓存 |
+| [evil-kt.kAwA.Style](../src/AwAUI.Kotlin.Style) | `awaui.kotlin.style` | 类型化内联样式、选择器、CSS 变量与媒体查询 |
+| [evil-kt.kAwA.Router](../src/AwAUI.Kotlin.Router) | `awaui.kotlin.router` | URL 路由、嵌套布局、分支栈和守卫 |
+| [evil-kt.kAwA.Themes](../src/AwAUI.Kotlin.Themes/AwAUI.Kotlin.Themes.csproj) | `awaui.kotlin.themes` | Fluent 主题、紧凑模式和配色变量 |
+| [evil-kt.kAwA.Localization](../src/AwAUI.Kotlin.Localization/AwAUI.Kotlin.Localization.csproj) | `awaui.kotlin.localization` | 多语言、消息格式与外部语言资源 |
 
 可参照 [Samples.csproj](../samples/Samples.csproj) 使用 `ProjectReference`。构造节点只需核心库，启动窗口或保存首帧时再引用宿主。入口见 [Main.kt](../samples/Main.kt)。
 
@@ -237,7 +237,7 @@ HStack(spacing = 8) {
 
 `Icon` 返回原生 SVG 节点，随文字颜色变化。带标签的图标使用图像角色，其余图标是装饰元素。图鉴中的 [图标页](../samples/catalog/IconGallery.kt) 用 `Icons.names` 和虚拟网格浏览 1,878 个不同图形。输入名称可筛选，按回车打开首项。在详情页调整大小，底部的 Kotlin 用法同步更新。
 
-`kAwA.Icons` 使用 [Lucide](https://lucide.dev/guide/packages/lucide-static) 1.56.0 的 SVG，复用 AwAUI 的精选图标。2,143 个文件名包含 265 个别名，同一图形按需解析并共享缓存。图标数据和 [许可](../src/AwAUI.Kotlin.Icons/LICENSE-Lucide) 已入库，正常构建不调用 npm。仅当需要重新生成时执行以下命令。
+`evil-kt.kAwA.Icons` 使用 [Lucide](https://lucide.dev/guide/packages/lucide-static) 1.56.0 的 SVG，复用 AwAUI 的精选图标。2,143 个文件名包含 265 个别名，同一图形按需解析并共享缓存。图标数据和 [许可](../src/AwAUI.Kotlin.Icons/LICENSE-Lucide) 已入库，正常构建不调用 npm。仅当需要重新生成时执行以下命令。
 
 ```sh
 npm pack lucide-static@1.56.0 --ignore-scripts --pack-destination /tmp
@@ -280,7 +280,7 @@ val styles = styleSheet {
 
 ### URL 路由
 
-`kAwA.Router` 在 [AwAUI.Router](https://github.com/AwAUI/AwAUI/blob/f55664328f89284358560378fc9c0b763b7dd84c/docs/router.md) 上提供配置式路由。导入 `awaui.kotlin.router.*`，在组件字段中构造一个路由器。用 `RouterView(routes)` 挂载，在布局组件里用 `RouterOutlet()` 插入当前页面。在拥有者卸载时调用 `routes.Dispose()`。原有的 `NavigationStack` 仍可独立使用。
+`evil-kt.kAwA.Router` 在 [AwAUI.Router](https://github.com/AwAUI/AwAUI/blob/f55664328f89284358560378fc9c0b763b7dd84c/docs/router.md) 上提供配置式路由。导入 `awaui.kotlin.router.*`，在组件字段中构造一个路由器。用 `RouterView(routes)` 挂载，在布局组件里用 `RouterOutlet()` 插入当前页面。在拥有者卸载时调用 `routes.Dispose()`。原有的 `NavigationStack` 仍可独立使用。
 
 ```kotlin
 val routes = router {
@@ -363,7 +363,7 @@ fun main() {
 
 AwAUI 0.3.8 在没有应用主题声明时自动安装 Fluent。计数器、任务和星轨使用自己的样式，在示例入口通过 `AppTheme.Use(AppTheme.None)` 退出默认主题。图鉴沿用 Fluent，并在 Kotlin 样式表中覆盖色值。
 
-引用 `kAwA.Controls` 和 `kAwA.Themes`，导入 `awaui.kotlin.*`、`awaui.kotlin.controls.*` 和 `awaui.kotlin.themes.*`。在 `application` 里调用 `theme(Theme.system)`。离屏渲染时使用 `headless(root, size, css, { it.theme() }) { host, platform -> ... }`。用 `Root!!.theme(Theme.dark)` 切换当前窗口，`Theme.light`、`Theme.system` 和 `Theme.highContrast` 可分别选择浅色、跟随系统和高对比度。用 `Root!!.compact(true)` 启用紧凑布局。`ThemeColors` 可定制强调色、背景、表面和文字颜色。
+引用 `evil-kt.kAwA.Controls` 和 `evil-kt.kAwA.Themes`，导入 `awaui.kotlin.*`、`awaui.kotlin.controls.*` 和 `awaui.kotlin.themes.*`。在 `application` 里调用 `theme(Theme.system)`。离屏渲染时使用 `headless(root, size, css, { it.theme() }) { host, platform -> ... }`。用 `Root!!.theme(Theme.dark)` 切换当前窗口，`Theme.light`、`Theme.system` 和 `Theme.highContrast` 可分别选择浅色、跟随系统和高对比度。用 `Root!!.compact(true)` 启用紧凑布局。`ThemeColors` 可定制强调色、背景、表面和文字颜色。
 
 ```kotlin
 class Settings : View() {
@@ -433,16 +433,16 @@ Table(rows, key = Station::id) {
 dotnet pack kAwA.slnx -c Release --no-restore -p:PackageOutputPath="$PWD/artifacts/packages"
 ```
 
-在消费项目的 NuGet 配置中把 `artifacts/packages` 的绝对路径添加为本地源，并将 `kAwA` 与 `kAwA.*` 映射到该源。在使用 `DotKt.Sdk` 的项目中添加以下引用。
+在消费项目的 NuGet 配置中把 `artifacts/packages` 的绝对路径添加为本地源，并将 `evil-kt.kAwA` 与 `evil-kt.kAwA.*` 映射到该源。`DotKt.*` 仍从 [DotKt 源](../NuGet.Config) 还原。在使用 `DotKt.Sdk` 的项目中添加以下引用。
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="kAwA" Version="[0.1.0-dev]" />
-  <PackageReference Include="kAwA.Hosting" Version="[0.1.0-dev]" />
+  <PackageReference Include="evil-kt.kAwA" Version="[0.1.0-dev]" />
+  <PackageReference Include="evil-kt.kAwA.Hosting" Version="[0.1.0-dev]" />
 </ItemGroup>
 ```
 
-只用核心 DSL 时可以省略第二项。按需添加同版本的 `kAwA.Controls`、`kAwA.Themes`、`kAwA.Localization`、`kAwA.DataGrid`、`kAwA.Icons`、`kAwA.Style` 和 `kAwA.Router`。DotKt 会根据包内的 DLL 在消费端生成编译引用所需的 KLIB。
+只用核心 DSL 时可以省略第二项。按需添加同版本的 `evil-kt.kAwA.Controls`、`evil-kt.kAwA.Themes`、`evil-kt.kAwA.Localization`、`evil-kt.kAwA.DataGrid`、`evil-kt.kAwA.Icons`、`evil-kt.kAwA.Style` 和 `evil-kt.kAwA.Router`。DotKt 会根据包内的 DLL 在消费端生成编译引用所需的 KLIB。
 
 ## 验证与许可
 

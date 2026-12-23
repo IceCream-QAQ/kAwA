@@ -1,6 +1,6 @@
 <Project Sdk="DotKt.Sdk">
   <PropertyGroup>
-    <PackageId>kAwA.Hosting</PackageId>
+    <PackageId>evil-kt.kAwA.Hosting</PackageId>
     <Description>Desktop windows and headless software rendering for AwAUI on Kotlin/CLR.</Description>
   </PropertyGroup>
   <ItemGroup>

@@ -342,30 +342,30 @@
           "AwAUI.Unicode": "0.3.8"
         }
       },
-      "kAwA": {
+      "evil-kt.kAwA": {
         "type": "Project",
         "dependencies": {
           "AwAUI.UI": "[0.3.8, 0.3.8]",
           "DotKt.Stdlib": "[0.9.37, )"
         }
       },
-      "kAwA.Controls": {
+      "evil-kt.kAwA.Controls": {
         "type": "Project",
         "dependencies": {
           "AwAUI.Controls": "[0.3.8, 0.3.8]",
           "DotKt.Stdlib": "[0.9.37, )",
-          "kAwA": "[0.1.0-dev, )"
+          "evil-kt.kAwA": "[0.1.0-dev, )"
         }
       },
-      "kAwA.DataGrid": {
+      "evil-kt.kAwA.DataGrid": {
         "type": "Project",
         "dependencies": {
           "AwAUI.Controls.DataGrid": "[0.3.8, 0.3.8]",
           "DotKt.Stdlib": "[0.9.37, )",
-          "kAwA.Controls": "[0.1.0-dev, )"
+          "evil-kt.kAwA.Controls": "[0.1.0-dev, )"
         }
       },
-      "kAwA.Hosting": {
+      "evil-kt.kAwA.Hosting": {
         "type": "Project",
         "dependencies": {
           "AwAUI.Desktop.Linux": "[0.3.8, 0.3.8]",
@@ -375,15 +375,15 @@
           "DotKt.Stdlib": "[0.9.37, )"
         }
       },
-      "kAwA.Icons": {
+      "evil-kt.kAwA.Icons": {
         "type": "Project",
         "dependencies": {
           "AwAUI.Icons.Lucide": "[0.3.8, 0.3.8]",
           "DotKt.Stdlib": "[0.9.37, )",
-          "kAwA": "[0.1.0-dev, )"
+          "evil-kt.kAwA": "[0.1.0-dev, )"
         }
       },
-      "kAwA.Localization": {
+      "evil-kt.kAwA.Localization": {
         "type": "Project",
         "dependencies": {
           "AwAUI.Localization": "[0.3.8, 0.3.8]",
@@ -391,32 +391,32 @@
           "AwAUI.Localization.Po": "[0.3.8, 0.3.8]",
           "AwAUI.Localization.Xml": "[0.3.8, 0.3.8]",
           "DotKt.Stdlib": "[0.9.37, )",
-          "kAwA": "[0.1.0-dev, )",
-          "kAwA.Hosting": "[0.1.0-dev, )"
+          "evil-kt.kAwA": "[0.1.0-dev, )",
+          "evil-kt.kAwA.Hosting": "[0.1.0-dev, )"
         }
       },
-      "kAwA.Router": {
+      "evil-kt.kAwA.Router": {
         "type": "Project",
         "dependencies": {
           "AwAUI.Router": "[0.3.8, 0.3.8]",
           "DotKt.Stdlib": "[0.9.37, )",
-          "kAwA": "[0.1.0-dev, )"
+          "evil-kt.kAwA": "[0.1.0-dev, )"
         }
       },
-      "kAwA.Style": {
+      "evil-kt.kAwA.Style": {
         "type": "Project",
         "dependencies": {
           "DotKt.Stdlib": "[0.9.37, )",
-          "kAwA": "[0.1.0-dev, )"
+          "evil-kt.kAwA": "[0.1.0-dev, )"
         }
       },
-      "kAwA.Themes": {
+      "evil-kt.kAwA.Themes": {
         "type": "Project",
         "dependencies": {
           "AwAUI.Themes.Fluent": "[0.3.8, 0.3.8]",
           "DotKt.Stdlib": "[0.9.37, )",
-          "kAwA": "[0.1.0-dev, )",
-          "kAwA.Hosting": "[0.1.0-dev, )"
+          "evil-kt.kAwA": "[0.1.0-dev, )",
+          "evil-kt.kAwA.Hosting": "[0.1.0-dev, )"
         }
       }
     }

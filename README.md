@@ -38,4 +38,6 @@ kAwA 为 [AwAUI](https://github.com/AwAUI/AwAUI) 提供 SwiftUI 风格的声明�
 
 kAwA 目前处于实验阶段，基于 AwAUI 0.3.8，面向 .NET 10。桌面宿主支持多窗口、软件渲染和 GPU 渲染，也支持离屏绘制与交互测试。以上截图来自 macOS 上使用 Metal 渲染的实际窗口。
 
+核心库的 NuGet 包名为 `evil-kt.kAwA`，宿主、控件等[八个扩展模块](docs/guide.md#接入-dotkt-项目)共用 `evil-kt.kAwA.` 前缀。Kotlin 包名以 `awaui.kotlin` 开头。
+
 [示例源码](samples) · [开发指南](docs/guide.md) · [技术验证](docs/verification.md) · [Apache 2.0](LICENSE) · [图标许可](src/AwAUI.Kotlin.Icons/LICENSE-Lucide)

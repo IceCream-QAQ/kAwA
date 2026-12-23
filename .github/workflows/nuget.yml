@@ -1,0 +1,127 @@
+name: Prepare NuGet packages
+run-name: ${{ inputs.stage && 'Stage' || 'Check' }} kAwA ${{ inputs.version }}
+'on':
+  workflow_dispatch:
+    inputs:
+      version:
+        description: NuGet version
+        type: string
+        required: true
+        default: '0.1.0-preview.1'
+      stage:
+        description: Stage on NuGet.org for manual review
+        type: boolean
+        required: true
+        default: false
+
+permissions: {}
+concurrency:
+  group: kawa-nuget
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/master'
+    runs-on: macos-15
+    permissions:
+      contents: read
+    env:
+      VERSION: ${{ inputs.version }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
+        with:
+          global-json-file: global.json
+      - name: Verify and pack
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?$ ]]
+          ./scripts/verify.sh
+          dotnet pack kAwA.slnx -c Release --no-restore -p:Version="$VERSION" \
+            -p:PackageOutputPath="$RUNNER_TEMP/packages"
+      - name: Check all nine package IDs, versions and internal dependencies
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP/packages"
+          python3 - <<'PY'
+          import os, zipfile
+          from pathlib import Path
+          from xml.etree import ElementTree as ET
+
+          version = os.environ["VERSION"]
+          names = {"evil-kt.kAwA"}
+          names.update("evil-kt.kAwA." + s for s in
+                       "Controls DataGrid Hosting Icons Localization Router Style Themes".split())
+          files = {f"{name}.{version}.nupkg": name for name in names}
+          if {p.name for p in Path(".").glob("*.nupkg")} != set(files):
+              raise SystemExit("Unexpected or missing packages")
+          for file, name in sorted(files.items()):
+              with zipfile.ZipFile(file) as archive:
+                  meta = ET.fromstring(archive.read(name + ".nuspec")).find("{*}metadata")
+                  if meta.findtext("{*}id") != name or meta.findtext("{*}version") != version:
+                      raise SystemExit("Check ID and version in " + file)
+                  for dep in meta.findall(".//{*}dependency"):
+                      key = dep.get("id")
+                      if key.startswith(("AwAUI.", "DotKt.")):
+                          continue
+                      if key not in names or dep.get("version") != version:
+                          raise SystemExit(f"Check dependency {key} in {file}")
+              print(file)
+          PY
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: nuget-packages
+          path: ${{ runner.temp }}/packages/*.nupkg
+          if-no-files-found: error
+
+  stage:
+    if: inputs.stage && github.ref == 'refs/heads/master'
+    needs: build
+    runs-on: ubuntu-latest
+    environment: nuget
+    permissions:
+      id-token: write
+    steps:
+      # No checkout in this job. Only the staging CLI uses .NET 11.
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
+        with:
+          dotnet-version: '11.0.x'
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: nuget-packages
+          path: packages
+      - name: Check staging CLI
+        shell: bash
+        run: |
+          set -euo pipefail
+          dotnet package stage push --help
+          shopt -s nullglob
+          packages=(packages/evil-kt.kAwA*.nupkg)
+          [[ ${#packages[@]} -eq 9 ]] || { echo "::error::Expected exactly nine packages"; exit 1; }
+      - uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1
+        id: login
+        with:
+          user: ${{ secrets.NUGET_USER }}
+      - name: Stage packages for review
+        shell: bash
+        env:
+          NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
+        run: |
+          set -euo pipefail
+          : "${NUGET_API_KEY:?NuGet login did not return a key}"
+          group="kawa-${GITHUB_RUN_ID}"
+          echo "NuGet staging group: $group" >> "$GITHUB_STEP_SUMMARY"
+          for package in packages/evil-kt.kAwA*.nupkg; do
+            dotnet package stage push "$package" \
+              --source https://api.nuget.org/v3/index.json \
+              --group "$group"
+            echo "- Staged $(basename "$package")" >> "$GITHUB_STEP_SUMMARY"
+          done
+          echo "Review validation on NuGet.org before promotion." >> "$GITHUB_STEP_SUMMARY"

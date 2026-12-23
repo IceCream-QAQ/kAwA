@@ -1,6 +1,6 @@
 <Project Sdk="DotKt.Sdk">
   <PropertyGroup>
-    <PackageId>kAwA.Localization</PackageId>
+    <PackageId>evil-kt.kAwA.Localization</PackageId>
     <Description>Reactive translations with JSON, XML and gettext catalogs for kAwA.</Description>
   </PropertyGroup>
   <ItemGroup>
